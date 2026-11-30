@@ -86,7 +86,7 @@ function summaryRows(app: Application, q: Quote): Rows {
     ["Total due at signing", formatMoney(q.dueTodayCents)],
     ["Monthly amount", formatMoney(q.monthlyCents)],
     ["Monthly auto-draft", `${draft.dayLabel.replace(/^the /, "The ")}, starting ${formatYmd(draft.first)}`],
-    ["Annual fee", q.plan.annualFee ? `${q.annualFeeText}, billed each ${annualFeeMonth(today)} (based on sign-up date)` : "None"],
+    ["Annual fee", q.plan.annualFee ? `${q.annualFeeText}, billed each ${annualFeeMonth(today)}` : "None"],
     ["Cancellation fee", q.plan.termMonths ? `${q.earlyCancellation} (before the term ends)` : "None"],
   ];
 }

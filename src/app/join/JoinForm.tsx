@@ -422,7 +422,7 @@ export function JoinForm() {
                   />
                   <Row
                     label="Annual fee"
-                    value={q.plan.annualFee ? `${q.annualFeeText}, billed each ${annualFeeMonth(today)} (based on your sign-up date)` : "None"}
+                    value={q.plan.annualFee ? `${q.annualFeeText}, billed each ${annualFeeMonth(today)}` : "None"}
                   />
                   <Row label="Cancellation fee" value={q.plan.termMonths ? `${q.earlyCancellation} (before the term ends)` : "None"} />
                 </dl>
