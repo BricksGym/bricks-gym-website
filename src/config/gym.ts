@@ -164,7 +164,7 @@ export const plans: Plan[] = [
     monthlyDues: 44.99,
     lastMonthDueAtSignup: false,
     annualFee: true,
-    earlyCancellation: { fee: 149, orRemainingDuesIfLess: true }, // PLACEHOLDER (6-month fee not set yet)
+    earlyCancellation: { fee: 149, orRemainingDuesIfLess: true },
     blurb: "A short commitment to build the habit.",
   },
   {

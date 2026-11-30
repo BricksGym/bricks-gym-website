@@ -23,7 +23,7 @@ Not legal advice. These items need a California attorney's review before launch.
 ## Other agreement terms (kept as written, flagged for review)
 
 11. **Release of liability**, including the club's negligence and illnesses such as COVID-19. California courts won't enforce a release that covers gross negligence. Review the wording.
-12. **Early cancellation fees:** 6-month (placeholder $149), 12-month ($199 or remaining dues, whichever is less), 24-month ($299: confirm whether "or remaining dues, whichever is less" applies).
+12. **Early cancellation fees:** 6-month ($149 or remaining dues, whichever is less), 12-month ($199 or remaining dues, whichever is less), 24-month ($299: confirm whether "or remaining dues, whichever is less" applies).
 13. **Arbitration (disputes over $1,000, AAA, jury waiver).** The draft references AAA's Consumer Arbitration Rules. Review enforceability and the fees the business would owe.
 14. **Collections** (3 months unpaid or a past-due balance over $100 / $150) and **default acceleration** (Condition 13).
 15. **Minors:** members aged 14–17 can't be bound by contract. The form requires the Primary member to be 18 or older and the parent or guardian. Confirm the guardian signature and responsibility language.
