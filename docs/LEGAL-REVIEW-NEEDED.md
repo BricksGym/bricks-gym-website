@@ -25,8 +25,8 @@ Not legal advice. These items need a California attorney's review before launch.
 11. **Release of liability**, including the club's negligence and illnesses such as COVID-19. California courts won't enforce a release that covers gross negligence. Review the wording.
 12. **Early cancellation fees:** 6-month ($149 or remaining dues, whichever is less), 12-month ($199 or remaining dues, whichever is less), 24-month ($299: confirm whether "or remaining dues, whichever is less" applies).
 13. **Arbitration (disputes over $1,000, AAA, jury waiver).** The draft references AAA's Consumer Arbitration Rules. Review enforceability and the fees the business would owe.
-14. **Collections** (3 months unpaid or a past-due balance over $100 / $150) and **default acceleration** (Condition 13).
-15. **Minors:** members aged 14–17 can't be bound by contract. The form requires the Primary member to be 18 or older and the parent or guardian. Confirm the guardian signature and responsibility language.
+14. **Collections** (3 months unpaid or a past-due balance over $100) and **default acceleration** (Condition 13).
+15. **Minors:** members aged 14–17 can't be bound by contract. Online sign-up is 18 and older only; ages 14–17 sign up at the front desk with a parent or guardian on the paper agreement. Confirm the guardian signature and responsibility language.
 16. **Driver's license numbers:** collected online and emailed to the gym. Under California data-breach law, these count as personal information. Review storage, the practice of deleting each email after entry, and breach-notice obligations.
 17. **Privacy policy** (`/legal/privacy`): review, including whether the CCPA/CPRA applies.
 18. **Liability waiver** (`/legal/waiver`) for day-pass visitors.
@@ -40,5 +40,4 @@ Not legal advice. These items need a California attorney's review before launch.
 
 - **Electronic signature.** Members now sign the agreement online: they scroll through the full agreement, type their initials once and check a box for each section that needs initials, agree to automatic renewal with a separate checkbox, then type their full name and check an electronic-signature box. The gym records the date, time, IP address and agreement version, and a signed copy is emailed to the member right away. Confirm this meets California's e-signature law (UETA, Civil Code 1633.1 and following) and the health studio contract rules (Civil Code 1812.80 and following), including giving the buyer a copy.
 - **Payment by phone.** The website never collects card or bank numbers. Staff call the member and type the card directly into Club Systems. Confirm the agreement's payment authorization covers a card given by phone after signing.
-- **Parent or guardian.** For members under 18, the Primary member checks a box confirming they are the parent or guardian and signs for them. Confirm this is enough, or whether a separate guardian signature is needed.
 

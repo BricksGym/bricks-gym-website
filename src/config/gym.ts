@@ -95,14 +95,14 @@ export type Plan = {
   name: string;
   /** Length of the commitment in months. null = month-to-month (no term). */
   termMonths: number | null;
-  /** One-time fee paid at signup by the Primary member. 0 = no enrollment fee. */
+  /** One-time fee paid at signup. 0 = no enrollment fee. */
   enrollmentFee: number;
   /**
    * The usual enrollment fee, shown crossed out next to a special price.
    * Leave it out (or delete the line) to show no crossed-out price.
    */
   regularEnrollmentFee?: number;
-  /** Monthly dues for the Primary member. */
+  /** Monthly dues. */
   monthlyDues: number;
   /** Is the last month's dues collected at signup? */
   lastMonthDueAtSignup: boolean;
@@ -180,21 +180,6 @@ export const plans: Plan[] = [
   },
 ];
 
-/** Family / additional members. The Primary member pays for all of them. */
-export const additionalMember = {
-  /** Enrollment fee per additional member. */
-  enrollmentFee: 0, // PLACEHOLDER
-  /** Monthly dues per additional member, by plan. */
-  monthlyDues: {
-    "month-to-month": 29.99, // PLACEHOLDER
-    "6-month": 27.99, // PLACEHOLDER
-    "12-month": 24.99, // PLACEHOLDER
-    "24-month": 19.99, // PLACEHOLDER
-  } satisfies Record<PlanId, number>,
-  /** Most additional members allowed on one online application. */
-  maxOnlineApplication: 5,
-};
-
 /** What happens after the initial term ends (from the current agreement). */
 export const afterTerm = {
   noticeDays: 30,
@@ -207,13 +192,12 @@ export const afterTerm = {
 // ---------------------------------------------------------------------------
 export const fees = {
   /**
-   * Annual fee, paid by the Primary. Charged only on plans
+   * Annual fee. Charged only on plans
    * with annualFee: true in section 4 (not month-to-month).
    * The month it's billed depends on the sign-up date (section 5b).
    */
   annualClubImprovement: {
     amount: 59.99, // subject to change
-    perMember: true, // PLACEHOLDER (confirm: charged for each family member too?)
   },
   dayPass: 15,
   freeze: {
@@ -230,8 +214,7 @@ export const fees = {
   manualBilling: { dueDayOfMonth: 5, monthlyProcessingFee: 10 },
   collections: {
     consecutiveMonthsUnpaid: 3,
-    pastDueSinglePlan: 100,
-    pastDueMultiplePlan: 150,
+    pastDue: 100,
   },
 };
 

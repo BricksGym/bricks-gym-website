@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Membership applications:</strong> name, birthdate, mailing address, phone numbers, email, driver&apos;s
-              license number, the plan you choose and the family members you add (with their names and birthdates).
+              license number and the plan you choose.
             </li>
             <li>
               <strong>Contact and cancellation forms:</strong> name, email, phone and your message.

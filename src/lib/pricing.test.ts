@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { additionalMember, fees, plans } from "@/config/gym";
+import { fees, plans } from "@/config/gym";
 import { formatMoney, quote, toCents } from "./pricing";
 import { ageStatus } from "./age";
 
@@ -14,11 +14,9 @@ describe("formatMoney", () => {
 describe("quote", () => {
   for (const plan of plans) {
     it(`adds up the ${plan.name} plan correctly`, () => {
-      const q = quote(plan.id, 2);
-      const monthly =
-        toCents(plan.monthlyDues) + 2 * toCents(additionalMember.monthlyDues[plan.id]);
-      const enrollment = toCents(plan.enrollmentFee) + 2 * toCents(additionalMember.enrollmentFee);
-      expect(q.memberCount).toBe(3);
+      const q = quote(plan.id);
+      const monthly = toCents(plan.monthlyDues);
+      const enrollment = toCents(plan.enrollmentFee);
       expect(q.monthlyCents).toBe(monthly);
       expect(q.enrollmentCents).toBe(enrollment);
       expect(q.dueTodayCents).toBe(
@@ -26,9 +24,7 @@ describe("quote", () => {
       );
       expect(q.dueTodayLines.reduce((s, l) => s + l.cents, 0)).toBe(q.dueTodayCents);
       expect(q.annualFeeCents).toBe(
-        plan.annualFee
-          ? toCents(fees.annualClubImprovement.amount) * (fees.annualClubImprovement.perMember ? 3 : 1)
-          : 0,
+        plan.annualFee ? toCents(fees.annualClubImprovement.amount) : 0,
       );
       if (plan.termMonths) {
         // Payments today + remaining payments never exceed the term.
@@ -49,11 +45,6 @@ describe("quote", () => {
     expect(q24.enrollmentCents).toBe(0);
     expect(q24.dueTodayCents).toBe(toCents(29.99));
     expect(quote("12-month").dueTodayCents).toBe(toCents(49.99) + toCents(34.99));
-  });
-
-  it("ignores negative or fractional member counts", () => {
-    expect(quote("12-month", -3).additionalMembers).toBe(0);
-    expect(quote("12-month", 1.7).additionalMembers).toBe(1);
   });
 });
 

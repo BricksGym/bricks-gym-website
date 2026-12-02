@@ -7,8 +7,8 @@ export function otherFees(): { name: string; amount: string; note?: string }[] {
   return [
     {
       name: "Annual fee",
-      amount: `${money(f.annualClubImprovement.amount)} per year${f.annualClubImprovement.perMember ? " per member" : ""}`,
-      note: `Billed once a year. The Primary member pays for all additional members.${plansWithoutAnnualFee() ? ` Not charged on ${plansWithoutAnnualFee()} memberships.` : ""}`,
+      amount: `${money(f.annualClubImprovement.amount)} per year`,
+      note: `Billed once a year.${plansWithoutAnnualFee() ? ` Not charged on ${plansWithoutAnnualFee()} memberships.` : ""}`,
     },
     { name: "Day pass (non-members)", amount: money(f.dayPass) },
     {

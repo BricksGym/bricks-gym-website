@@ -82,10 +82,6 @@ function faqs(): Faq[] {
           : "Check in at the front desk every visit with your name or member number.",
     },
     {
-      q: "Can I add family members?",
-      a: "Yes. The person who signs up becomes the Primary member and pays for everyone on the membership. You can add family members on the online application.",
-    },
-    {
       q: "How do I freeze my membership?",
       a: `You can freeze for ${fees.freeze.minMonths}–${fees.freeze.maxMonthsPerYear} months a year at ${money(fees.freeze.perMonth)} a month, paid in advance. A medical hold is free for up to ${fees.freeze.medicalHoldMaxMonths} months with a doctor's note. Frozen months don't count toward your contract. To request a freeze, ${portal ? "use the member portal or visit " + desk : "visit " + desk}.`,
     },
@@ -107,7 +103,7 @@ function faqs(): Faq[] {
     },
     {
       q: "What is the annual fee?",
-      a: `A yearly fee of ${money(fees.annualClubImprovement.amount)}${fees.annualClubImprovement.perMember ? " per member" : ""}. It's billed once a year, and the billing month is shown on your membership summary. The Primary member pays it for everyone on the membership.${plansWithoutAnnualFee() ? ` ${plansWithoutAnnualFee()} memberships don't pay it.` : ""}`,
+      a: `A yearly fee of ${money(fees.annualClubImprovement.amount)}. It's billed once a year, and the billing month is shown on your membership summary.${plansWithoutAnnualFee() ? ` ${plansWithoutAnnualFee()} memberships don't pay it.` : ""}`,
     },
     {
       q: "Can I just come in for a day?",

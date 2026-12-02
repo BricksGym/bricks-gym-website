@@ -3,7 +3,6 @@
  * Prices themselves live in src/config/gym.ts.
  */
 import {
-  additionalMember,
   fees,
   plans,
   type Plan,
@@ -58,15 +57,13 @@ export type QuoteLine = { label: string; cents: number };
 
 export type Quote = {
   plan: Plan;
-  additionalMembers: number;
-  memberCount: number;
   /** Itemized amounts due at signup. */
   dueTodayLines: QuoteLine[];
   dueTodayCents: number;
   enrollmentCents: number;
   firstMonthCents: number;
   lastMonthCents: number;
-  /** Recurring monthly amount for everyone on the membership. */
+  /** Recurring monthly amount. */
   monthlyCents: number;
   /**
    * Monthly payments still owed during the initial term after what's paid
@@ -82,17 +79,10 @@ export type Quote = {
   earlyCancellation: string;
 };
 
-export function quote(planId: PlanId, additionalMembers = 0): Quote {
+export function quote(planId: PlanId): Quote {
   const plan = getPlan(planId);
-  const extra = Math.max(0, Math.floor(additionalMembers));
-  const memberCount = 1 + extra;
-
-  const primaryMonthly = toCents(plan.monthlyDues);
-  const extraMonthly = toCents(additionalMember.monthlyDues[planId]) * extra;
-  const monthlyCents = primaryMonthly + extraMonthly;
-
-  const enrollmentCents =
-    toCents(plan.enrollmentFee) + toCents(additionalMember.enrollmentFee) * extra;
+  const monthlyCents = toCents(plan.monthlyDues);
+  const enrollmentCents = toCents(plan.enrollmentFee);
   const firstMonthCents = monthlyCents;
   const lastMonthCents = plan.lastMonthDueAtSignup ? monthlyCents : 0;
 
@@ -120,18 +110,13 @@ export function quote(planId: PlanId, additionalMembers = 0): Quote {
     termDuesTotalCents = monthlyCents * plan.termMonths;
   }
 
-  const annual = fees.annualClubImprovement;
-  const annualFeeCents = plan.annualFee
-    ? toCents(annual.amount) * (annual.perMember ? memberCount : 1)
-    : 0;
+  const annualFeeCents = plan.annualFee ? toCents(fees.annualClubImprovement.amount) : 0;
   const annualFeeText = plan.annualFee
     ? `${formatMoney(annualFeeCents)} a year`
     : "None on this plan";
 
   return {
     plan,
-    additionalMembers: extra,
-    memberCount,
     dueTodayLines,
     dueTodayCents,
     enrollmentCents,

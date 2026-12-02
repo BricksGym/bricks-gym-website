@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { additionalMember, clubSystems, fees, onlineApplication, plans, rules } from "@/config/gym";
+import { clubSystems, fees, onlineApplication, plans, rules } from "@/config/gym";
 import { PlanCard } from "@/components/PlanCard";
 import { ButtonLink, Eyebrow, H2, PageHero, PrelaunchNote, RatesNote, Section } from "@/components/ui";
 import { money } from "@/lib/pricing";
@@ -8,12 +8,11 @@ import { otherFees } from "@/lib/fee-list";
 
 export const metadata: Metadata = {
   title: "Memberships & Pricing",
-  description: "Bricks Gym membership plans: month-to-month, 6, 12 and 24 months, plus family add-ons and day passes.",
+  description: "Bricks Gym membership plans: month-to-month, 6, 12 and 24 months, plus day passes.",
   alternates: { canonical: "/memberships" },
 };
 
 export default function MembershipsPage() {
-  const familyDues = Object.values(additionalMember.monthlyDues);
   const dayPassOnline = clubSystems.joinNowUrls["day-pass"];
   return (
     <>
@@ -41,16 +40,8 @@ export default function MembershipsPage() {
       <Section tone="paper">
         <div className="grid gap-12 md:grid-cols-2">
           <div>
-            <Eyebrow>Family</Eyebrow>
-            <H2>Add family members</H2>
-            <p className="mt-4 text-iron">
-              {money(Math.min(...familyDues))}–{money(Math.max(...familyDues))} a month per person, depending on the plan
-              {additionalMember.enrollmentFee > 0 ? `, plus a ${money(additionalMember.enrollmentFee)} enrollment fee each` : ""}.
-              The person who signs up is the <strong>Primary member</strong> and pays for everyone. Members must be at least{" "}
-              {rules.minimumAge}; ages {rules.minimumAge}–{rules.accompaniedThroughAge} must be with a parent or guardian.
-            </p>
-
-            <h3 className="mt-10 font-display text-2xl">How joining works</h3>
+            <Eyebrow>Joining</Eyebrow>
+            <H2>How joining works</H2>
             <ol className="mt-4 space-y-3">
               {["Pick a plan, fill out the application and sign your agreement online (about 10 minutes).", ...onlineApplication.nextSteps].map(
                 (s, i) => (
@@ -63,6 +54,11 @@ export default function MembershipsPage() {
                 ),
               )}
             </ol>
+            <p className="mt-6 text-sm text-iron">
+              You must be {rules.adultAge} or older to sign up online. Ages {rules.minimumAge}–{rules.adultAge - 1} can join at the
+              front desk with a parent or guardian, and ages {rules.minimumAge}–{rules.accompaniedThroughAge} must be accompanied
+              by a parent or guardian.
+            </p>
           </div>
 
           <div id="day-pass" className="scroll-mt-28">

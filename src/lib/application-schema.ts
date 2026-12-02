@@ -3,7 +3,7 @@
  * errors as you type) and again on the server (so nobody can skip them).
  */
 import { z } from "zod";
-import { additionalMember, plans, rules, type PlanId } from "@/config/gym";
+import { plans, rules, type PlanId } from "@/config/gym";
 import { ageStatus } from "@/lib/age";
 import { initialedSections } from "@/content/agreement";
 
@@ -17,11 +17,6 @@ const optionalPhone = z
   .trim()
   .refine((v) => v === "" || v.replace(/\D/g, "").length === 10, "Enter a 10-digit phone number");
 const email = z.string().trim().max(120).pipe(z.email("Enter a valid email"));
-const optionalEmail = z
-  .string()
-  .trim()
-  .max(120)
-  .refine((v) => v === "" || z.email().safeParse(v).success, "Enter a valid email");
 const birthdate = z.string().refine((v) => ageStatus(v).kind !== "invalid", "Enter a valid date");
 const dlNumber = z
   .string()
@@ -55,46 +50,11 @@ export const primarySchema = z
       ctx.addIssue({
         code: "custom",
         path: ["birthdate"],
-        message: `The Primary member must be ${rules.adultAge} or older. A parent or guardian should apply as the Primary member and add the teen as a family member.`,
+        message:
+          s.kind === "too-young"
+            ? `Members must be at least ${rules.minimumAge}.`
+            : `You must be ${rules.adultAge} or older to sign up online. Ages ${rules.minimumAge}–${rules.adultAge - 1} can join at the front desk with a parent or guardian.`,
       });
-    }
-  });
-
-export const familyMemberSchema = z
-  .object({
-    firstName: name,
-    lastName: name,
-    birthdate,
-    relationship: z.string().trim().min(1, "Required").max(40),
-    sameAddress: z.boolean(),
-    street: z.string().trim().max(120),
-    city: z.string().trim().max(60),
-    state: z.string().trim().toUpperCase().max(2),
-    zip: z.string().trim().max(10),
-    cellPhone: optionalPhone,
-    email: optionalEmail,
-    dlNumber: z.string().trim().toUpperCase().max(20),
-    dlState: z.string().trim().toUpperCase().max(2),
-  })
-  .superRefine((m, ctx) => {
-    const s = ageStatus(m.birthdate);
-    if (s.kind === "too-young") {
-      ctx.addIssue({ code: "custom", path: ["birthdate"], message: `Members must be at least ${rules.minimumAge}.` });
-    }
-    if (!m.sameAddress) {
-      const r = addressSchema.safeParse(m);
-      if (!r.success) {
-        for (const issue of r.error.issues) ctx.addIssue({ ...issue, code: "custom" } as never);
-      }
-    }
-    // Adults need their own license; minors use the Primary's (parent/guardian).
-    if (rules.collectDriversLicense && s.kind === "adult") {
-      if (!dlNumber.safeParse(m.dlNumber).success) {
-        ctx.addIssue({ code: "custom", path: ["dlNumber"], message: "Enter a valid license number" });
-      }
-      if (!state.safeParse(m.dlState).success) {
-        ctx.addIssue({ code: "custom", path: ["dlState"], message: "Use 2 letters, e.g. CA" });
-      }
     }
   });
 
@@ -107,7 +67,6 @@ export const applicationSchema = z
   .object({
     plan: z.enum(planIds),
     primary: primarySchema,
-    family: z.array(familyMemberSchema).max(additionalMember.maxOnlineApplication),
     notes: z.string().trim().max(1000),
     agreeTermsRead: z.literal(true, { error: "Please read the whole membership agreement and check this box." }),
     initials: z
@@ -118,7 +77,6 @@ export const applicationSchema = z
     /** IDs of the agreement sections the member initialed. All are required. */
     initialedSections: z.array(z.string().max(40)).max(40),
     agreeAutoRenew: z.literal(true, { error: "Please confirm you agree to automatic renewal." }),
-    agreeGuardian: z.boolean(),
     agreeContact: z.literal(true, { error: "Please confirm we may contact you about your membership." }),
     signatureName: z.string().trim().min(3, "Type your full name to sign").max(120),
     agreeESign: z.literal(true, { error: "Please confirm this is your electronic signature." }),
@@ -126,14 +84,6 @@ export const applicationSchema = z
     company: z.string().max(0).optional(), // hidden spam trap; real people leave it empty
   })
   .superRefine((a, ctx) => {
-    const hasMinor = a.family.some((m) => ageStatus(m.birthdate).kind === "minor");
-    if (hasMinor && !a.agreeGuardian) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["agreeGuardian"],
-        message: "Please confirm you are the parent or legal guardian of the members under 18.",
-      });
-    }
     const missing = initialedSectionIds().filter((id) => !a.initialedSections.includes(id));
     if (missing.length) {
       ctx.addIssue({
@@ -159,7 +109,6 @@ export function initialedSectionIds(): string[] {
 
 export type Application = z.infer<typeof applicationSchema>;
 export type PrimaryInput = z.input<typeof primarySchema>;
-export type FamilyInput = z.input<typeof familyMemberSchema>;
 
 /** Turn validation issues into { "primary.email": "message" }. */
 export function issuesToErrors(issues: { path: PropertyKey[]; message: string }[], prefix = ""): Record<string, string> {

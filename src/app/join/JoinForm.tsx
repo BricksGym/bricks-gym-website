@@ -2,19 +2,16 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
-import { additionalMember, afterTerm, business, onlineApplication, plans, rules, type PlanId } from "@/config/gym";
+import { afterTerm, business, onlineApplication, plans, rules, type PlanId } from "@/config/gym";
 import { AgreementText } from "@/components/AgreementText";
 import { initialedSections } from "@/content/agreement";
 import { annualFeeMonth, autoDraft, formatYmd, gymToday } from "@/lib/billing";
 import {
   applicationSchema,
-  familyMemberSchema,
   issuesToErrors,
   primarySchema,
-  type FamilyInput,
   type PrimaryInput,
 } from "@/lib/application-schema";
-import { ageStatus } from "@/lib/age";
 import { formatMoney, hasEnrollmentDeal, isPlanId, money, quote, termLabel } from "@/lib/pricing";
 import { track } from "@/lib/analytics";
 import { buttonClass, PrelaunchNote, Prose, RatesNote } from "@/components/ui";
@@ -35,23 +32,8 @@ const emptyPrimary: PrimaryInput = {
   dlNumber: "",
   dlState: "CA",
 };
-const emptyMember = (): FamilyInput => ({
-  firstName: "",
-  lastName: "",
-  birthdate: "",
-  relationship: "",
-  sameAddress: true,
-  street: "",
-  city: "",
-  state: "CA",
-  zip: "",
-  cellPhone: "",
-  email: "",
-  dlNumber: "",
-  dlState: "CA",
-});
 
-type Step = "plan" | "you" | "family" | "sign";
+type Step = "plan" | "you" | "sign";
 
 const SECTIONS = initialedSections();
 
@@ -62,9 +44,8 @@ export function JoinForm() {
     isPlanId(initialPlan) ? initialPlan : (plans.find((p) => p.featured)?.id ?? plans[0].id),
   );
   const [primary, setPrimary] = useState<PrimaryInput>(emptyPrimary);
-  const [family, setFamily] = useState<FamilyInput[]>([]);
   const [notes, setNotes] = useState("");
-  const [agree, setAgree] = useState({ read: false, autoRenew: false, guardian: false, contact: false, eSign: false });
+  const [agree, setAgree] = useState({ read: false, autoRenew: false, contact: false, eSign: false });
   const [initials, setInitials] = useState("");
   const [initialed, setInitialed] = useState<string[]>([]);
   const [signatureName, setSignatureName] = useState("");
@@ -80,11 +61,10 @@ export function JoinForm() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
-  const steps: Step[] = family.length > 0 ? ["plan", "you", "family", "sign"] : ["plan", "you", "sign"];
+  const steps: Step[] = ["plan", "you", "sign"];
   const stepIndex = steps.indexOf(step);
-  const labels: Record<Step, string> = { plan: "Plan", you: "Your info", family: "Family", sign: "Agreement" };
-  const q = quote(plan, family.length);
-  const hasMinor = family.some((m) => ageStatus(m.birthdate).kind === "minor");
+  const labels: Record<Step, string> = { plan: "Plan", you: "Your info", sign: "Agreement" };
+  const q = quote(plan);
   const today = gymToday();
   const draft = autoDraft(today);
 
@@ -110,25 +90,12 @@ export function JoinForm() {
   const toggleInitial = (id: string, on: boolean) =>
     setInitialed((list) => (on ? [...new Set([...list, id])] : list.filter((x) => x !== id)));
 
-  const setFamilyCount = (n: number) => {
-    setFamily((f) => (n > f.length ? [...f, ...Array.from({ length: n - f.length }, emptyMember)] : f.slice(0, n)));
-  };
   const updatePrimary = (k: keyof PrimaryInput) => (v: string) => setPrimary((p) => ({ ...p, [k]: v }));
-  const updateMember = (i: number, k: keyof FamilyInput) => (v: string | boolean) =>
-    setFamily((f) => f.map((m, j) => (j === i ? { ...m, [k]: v } : m)));
 
   function validate(current: Step): Record<string, string> {
     if (current === "you") {
       const r = primarySchema.safeParse(primary);
       return r.success ? {} : issuesToErrors(r.error.issues, "primary.");
-    }
-    if (current === "family") {
-      let errs: Record<string, string> = {};
-      family.forEach((m, i) => {
-        const r = familyMemberSchema.safeParse(m);
-        if (!r.success) errs = { ...errs, ...issuesToErrors(r.error.issues, `family.${i}.`) };
-      });
-      return errs;
     }
     return {};
   }
@@ -154,13 +121,11 @@ export function JoinForm() {
     const payload = {
       plan,
       primary,
-      family,
       notes,
       agreeTermsRead: agree.read,
       initials,
       initialedSections: initialed,
       agreeAutoRenew: agree.autoRenew,
-      agreeGuardian: agree.guardian,
       agreeContact: agree.contact,
       signatureName,
       agreeESign: agree.eSign,
@@ -168,17 +133,13 @@ export function JoinForm() {
       company,
     };
     const local = applicationSchema.safeParse(payload);
-    if (!local.success || (hasMinor && !agree.guardian)) {
-      const errs = local.success ? {} : issuesToErrors(local.error.issues);
-      if (hasMinor && !agree.guardian) {
-        errs.agreeGuardian = `Please confirm you are the parent or legal guardian of the members under ${rules.adultAge}.`;
-      }
+    if (!local.success) {
+      const errs = issuesToErrors(local.error.issues);
       setErrors(errs);
       setAlert("Please fix the highlighted items.");
       // Jump back to the step that has a problem.
       const firstKey = Object.keys(errs)[0] ?? "";
       if (firstKey.startsWith("primary.")) setStep("you");
-      else if (firstKey.startsWith("family.")) setStep("family");
       return;
     }
     startTransition(async () => {
@@ -239,7 +200,6 @@ export function JoinForm() {
         <h2 ref={headingRef} tabIndex={-1} className="font-display text-3xl text-ink focus:outline-none">
           {step === "plan" && "Choose your plan"}
           {step === "you" && "Your information"}
-          {step === "family" && "Family members"}
           {step === "sign" && "Review & sign your agreement"}
         </h2>
         <p className="mt-1 text-sm text-concrete">
@@ -294,35 +254,14 @@ export function JoinForm() {
                   ))}
                 </div>
               </fieldset>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="family-count" className="block font-semibold">
-                    Additional family members
-                  </label>
-                  <select
-                    id="family-count"
-                    value={family.length}
-                    onChange={(e) => setFamilyCount(Number(e.target.value))}
-                    className="mt-1 block w-full rounded border-2 border-ink/20 bg-white px-3 py-2.5"
-                  >
-                    {Array.from({ length: additionalMember.maxOnlineApplication + 1 }, (_, n) => (
-                      <option key={n} value={n}>
-                        {n === 0 ? "Just me" : `${n} (+${money(additionalMember.monthlyDues[plan] * n)}/mo)`}
-                      </option>
-                    ))}
-                  </select>
-                  <p className="mt-1 text-sm text-concrete">You&apos;ll be the Primary member and pay for everyone.</p>
-                </div>
-              </div>
             </>
           )}
 
           {step === "you" && (
             <>
               <p className="text-iron">
-                You&apos;re the <strong>Primary member</strong>: the person responsible for the membership and its
-                payments. You must be {rules.adultAge} or older.
+                You must be {rules.adultAge} or older to sign up online. Ages {rules.minimumAge}–{rules.adultAge - 1} can
+                join at the front desk with a parent or guardian.
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <TextField label="First name" name="primary.firstName" autoComplete="given-name" value={primary.firstName} onValue={updatePrimary("firstName")} error={errors["primary.firstName"]} />
@@ -349,47 +288,6 @@ export function JoinForm() {
             </>
           )}
 
-          {step === "family" &&
-            family.map((m, i) => {
-              const s = ageStatus(m.birthdate);
-              const prefix = `family.${i}.`;
-              return (
-                <fieldset key={i} className="space-y-4 rounded-md border-2 border-ink/15 p-4">
-                  <legend className="px-1 font-display text-xl">Member {i + 2}</legend>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <TextField label="First name" name={`${prefix}firstName`} value={m.firstName} onValue={updateMember(i, "firstName")} error={errors[`${prefix}firstName`]} />
-                    <TextField label="Last name" name={`${prefix}lastName`} value={m.lastName} onValue={updateMember(i, "lastName")} error={errors[`${prefix}lastName`]} />
-                    <TextField label="Birthdate" name={`${prefix}birthdate`} type="date" value={m.birthdate} onValue={updateMember(i, "birthdate")} error={errors[`${prefix}birthdate`]} />
-                    <TextField label="Relationship to you" name={`${prefix}relationship`} placeholder="e.g. Spouse, Son" value={m.relationship} onValue={updateMember(i, "relationship")} error={errors[`${prefix}relationship`]} />
-                    <TextField label="Cell phone" optional name={`${prefix}cellPhone`} type="tel" value={m.cellPhone} onValue={updateMember(i, "cellPhone")} error={errors[`${prefix}cellPhone`]} />
-                    <TextField label="Email" optional name={`${prefix}email`} type="email" value={m.email} onValue={updateMember(i, "email")} error={errors[`${prefix}email`]} />
-                  </div>
-                  {s.kind === "minor" && (
-                    <p className="rounded bg-paper p-3 text-sm text-iron">
-                      <strong>Under {rules.adultAge}:</strong> you&apos;ll sign as their parent or guardian.
-                      {s.mustBeAccompanied && ` Members aged ${rules.minimumAge}–${rules.accompaniedThroughAge} must be accompanied by a parent or guardian in the gym.`}
-                    </p>
-                  )}
-                  <Checkbox name={`${prefix}sameAddress`} checked={m.sameAddress} onChecked={updateMember(i, "sameAddress")}>
-                    Same mailing address as me
-                  </Checkbox>
-                  {!m.sameAddress && (
-                    <div className="grid gap-4 sm:grid-cols-6">
-                      <TextField className="sm:col-span-6" label="Street address" name={`${prefix}street`} value={m.street} onValue={updateMember(i, "street")} error={errors[`${prefix}street`]} />
-                      <TextField className="sm:col-span-3" label="City" name={`${prefix}city`} value={m.city} onValue={updateMember(i, "city")} error={errors[`${prefix}city`]} />
-                      <TextField className="sm:col-span-1" label="State" name={`${prefix}state`} maxLength={2} value={m.state} onValue={updateMember(i, "state")} error={errors[`${prefix}state`]} />
-                      <TextField className="sm:col-span-2" label="ZIP" name={`${prefix}zip`} inputMode="numeric" value={m.zip} onValue={updateMember(i, "zip")} error={errors[`${prefix}zip`]} />
-                    </div>
-                  )}
-                  {rules.collectDriversLicense && s.kind === "adult" && (
-                    <div className="grid gap-4 sm:grid-cols-6">
-                      <TextField className="sm:col-span-4" label="Driver's license number" name={`${prefix}dlNumber`} autoComplete="off" value={m.dlNumber} onValue={updateMember(i, "dlNumber")} error={errors[`${prefix}dlNumber`]} />
-                      <TextField className="sm:col-span-2" label="State" name={`${prefix}dlState`} maxLength={2} value={m.dlState} onValue={updateMember(i, "dlState")} error={errors[`${prefix}dlState`]} />
-                    </div>
-                  )}
-                </fieldset>
-              );
-            })}
 
           {step === "sign" && (
             <>
@@ -401,7 +299,7 @@ export function JoinForm() {
                 <dl className="divide-y divide-ink/10 px-4 text-[15px]">
                   <Row
                     label="Membership type"
-                    value={`${q.plan.name}${family.length ? ` + ${family.length} additional ${family.length === 1 ? "member" : "members"}` : ""}`}
+                    value={q.plan.name}
                   />
                   <Row label="Initial number of months" value={q.plan.termMonths ? String(q.plan.termMonths) : "Month to month"} />
                   <Row
@@ -427,17 +325,10 @@ export function JoinForm() {
                   <Row label="Cancellation fee" value={q.plan.termMonths ? `${q.earlyCancellation} (before the term ends)` : "None"} />
                 </dl>
                 <div className="border-t border-ink/10 px-4 py-3 text-sm">
-                  <p className="font-semibold text-ink">Members</p>
-                  <ul className="mt-1 text-iron">
-                    <li>
-                      {primary.firstName} {primary.lastName} (Primary, financially responsible)
-                    </li>
-                    {family.map((m, i) => (
-                      <li key={i}>
-                        {m.firstName} {m.lastName} ({m.relationship})
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="font-semibold text-ink">Member</p>
+                  <p className="mt-1 text-iron">
+                    {primary.firstName} {primary.lastName}
+                  </p>
                   <button type="button" onClick={() => setStep("you")} className="mt-1 font-semibold text-brick underline">
                     Edit details
                   </button>
@@ -544,17 +435,6 @@ export function JoinForm() {
                     ? `I agree that after my ${q.plan.termMonths}-month term, my membership continues automatically month to month at ${formatMoney(q.monthlyCents)} a month until I cancel with ${afterTerm.noticeDays} days' written notice.`
                     : `I agree that my membership renews automatically every month at ${formatMoney(q.monthlyCents)} until I cancel with ${afterTerm.noticeDays} days' written notice.`}
                 </Checkbox>
-                {hasMinor && (
-                  <Checkbox
-                    name="agreeGuardian"
-                    checked={agree.guardian}
-                    onChecked={(v) => setAgree((a) => ({ ...a, guardian: v }))}
-                    error={errors.agreeGuardian}
-                  >
-                    I am the parent or legal guardian of the members under {rules.adultAge} on this membership, and I sign this
-                    agreement for them.
-                  </Checkbox>
-                )}
                 <Checkbox
                   name="agreeContact"
                   checked={agree.contact}
@@ -594,8 +474,7 @@ export function JoinForm() {
                   onChecked={(v) => setAgree((a) => ({ ...a, eSign: v }))}
                   error={errors.agreeESign}
                 >
-                  I agree that typing my name above is my electronic signature on this membership agreement
-                  {hasMinor ? ", as the Primary member and as parent or guardian" : ""}.
+                  I agree that typing my name above is my electronic signature on this membership agreement.
                 </Checkbox>
               </section>
 
@@ -626,7 +505,7 @@ export function JoinForm() {
         <p className="stamp text-xs text-brick">Your plan</p>
         <p className="mt-1 font-display text-2xl">{q.plan.name}</p>
         <p className="text-concrete">
-          {q.memberCount} {q.memberCount === 1 ? "member" : "members"}
+          {termLabel(q.plan)}
         </p>
         <dl className="mt-4 space-y-2 text-[15px]">
           <div className="flex justify-between">

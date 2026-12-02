@@ -3,7 +3,7 @@
 import { business, onlineApplication, rules } from "@/config/gym";
 import { AGREEMENT_VERSION, agreementPlainText, initialedSections } from "@/content/agreement";
 import { applicationSchema, issuesToErrors, type Application } from "@/lib/application-schema";
-import { ageOn, ageStatus } from "@/lib/age";
+import { ageOn } from "@/lib/age";
 import { formatMoney, hasEnrollmentDeal, money, quote, type Quote } from "@/lib/pricing";
 import { annualFeeMonth, autoDraft, formatYmd, gymToday } from "@/lib/billing";
 import { emailLayout, escapeHtml, rowsTable, rowsText, sendEmail } from "@/lib/server/email";
@@ -73,7 +73,7 @@ function summaryRows(app: Application, q: Quote): Rows {
   const today = gymToday();
   const draft = autoDraft(today);
   return [
-    ["Membership type", `${q.plan.name}${app.family.length ? ` + ${app.family.length} additional` : ""}`],
+    ["Membership type", q.plan.name],
     ["Initial number of months", q.plan.termMonths ? String(q.plan.termMonths) : "Month-to-month"],
     [
       "Enrollment fee",
@@ -99,13 +99,12 @@ const section = (title: string, rows: Rows) =>
  * order of the paper form. Contains the driver's license number.
  */
 function setupEmail(app: Application, reference: string, signedAt: string) {
-  const q = quote(app.plan, app.family.length);
+  const q = quote(app.plan);
   const p = app.primary;
   const addr = `${p.street}, ${p.city}, ${p.state} ${p.zip}`;
 
   const membership: Rows = [
     ["Membership #", "________ (assign in Club Systems)"],
-    ["Primary #", "________ (assign in Club Systems)"],
     ["Consultant", "Online sign-up"],
     ...summaryRows(app, q),
     ["Payment schedule: initial # of payments", q.remainingPayments === null ? "Ongoing (month-to-month)" : String(q.remainingPayments)],
@@ -113,7 +112,7 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
     ["Payment schedule: first auto-draft", formatYmd(autoDraft(gymToday()).first)],
   ];
 
-  const primary: Rows = [
+  const member: Rows = [
     ["Last name", p.lastName],
     ["First name", p.firstName],
     ["Birthdate", `${fmtDate(p.birthdate)} (age ${ageOn(p.birthdate) ?? "?"})`],
@@ -123,30 +122,6 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
     ["Email", p.email],
     ["Driver's license #", p.dlNumber ? `${p.dlNumber} (${p.dlState})` : ""],
   ];
-
-  const familyBlocks = app.family.map((m, i) => {
-    const s = ageStatus(m.birthdate);
-    const age = "age" in s ? s.age : 0;
-    const flags =
-      s.kind === "minor"
-        ? `MINOR (age ${age}): parent/guardian signed${s.mustBeAccompanied ? "; MUST BE ACCOMPANIED by parent/guardian" : ""}`
-        : "";
-    const rows: Rows = [
-      ["Last name", m.lastName],
-      ["First name", m.firstName],
-      ["Birthdate", `${fmtDate(m.birthdate)} (age ${age})`],
-      ["Relationship to Primary", m.relationship],
-      ["Address", m.sameAddress ? `Same as Primary (${addr})` : `${m.street}, ${m.city}, ${m.state} ${m.zip}`],
-      ["Cell phone", m.cellPhone ? fmtPhone(m.cellPhone) : ""],
-      ["Email", m.email],
-      [
-        "Driver's license #",
-        s.kind === "minor" ? "Minor: use Primary's (parent/guardian)" : m.dlNumber ? `${m.dlNumber} (${m.dlState})` : "",
-      ],
-      ...(flags ? ([["⚠ Flag on record", flags]] as Rows) : []),
-    ];
-    return { title: `Additional member ${i + 1}`, rows };
-  });
 
   const other: Rows = [
     ["Notes from member", app.notes],
@@ -164,8 +139,7 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
       <br><strong>This email contains a driver's license number: delete it once entered.</strong>
       Keep the separate "Signed agreement" email on file.</p>` +
       section("Membership summary", membership) +
-      section("Primary member (financially responsible)", primary) +
-      familyBlocks.map((b) => section(b.title, b.rows)).join("") +
+      section("Member", member) +
       section("Other", other),
   );
   const text = [
@@ -174,9 +148,8 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
     "MEMBERSHIP SUMMARY",
     rowsText(membership),
     "",
-    "PRIMARY MEMBER",
-    rowsText(primary),
-    ...familyBlocks.flatMap((b) => ["", b.title.toUpperCase(), rowsText(b.rows)]),
+    "MEMBER",
+    rowsText(member),
     "",
     "OTHER",
     rowsText(other),
@@ -196,14 +169,12 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
  * text with the member's initials. No driver's license number.
  */
 function signedCopyEmail(app: Application, reference: string, signedAt: string, who: "member" | "gym", ip: string) {
-  const q = quote(app.plan, app.family.length);
+  const q = quote(app.plan);
   const p = app.primary;
-  const hasMinor = app.family.some((m) => ageStatus(m.birthdate).kind === "minor");
   const sectionCount = initialedSections().length;
 
   const members: Rows = [
-    ["Primary member", `${p.firstName} ${p.lastName} · ${p.email} · ${fmtPhone(p.cellPhone)}`],
-    ...app.family.map((m, i) => [`Additional member ${i + 1}`, `${m.firstName} ${m.lastName} (${m.relationship})`] as [string, string]),
+    ["Member", `${p.firstName} ${p.lastName} · ${p.email} · ${fmtPhone(p.cellPhone)}`],
   ];
   const signature: Rows = [
     ["Signed by (typed signature)", app.signatureName],
@@ -211,7 +182,6 @@ function signedCopyEmail(app: Application, reference: string, signedAt: string, 
     ["Initials", `${app.initials} on all ${sectionCount} sections marked for initials`],
     ["Agreed to automatic renewal (separate checkbox)", "Yes"],
     ["Agreed to sign electronically", "Yes"],
-    ...(hasMinor ? ([["Signed as parent/guardian of members under 18", "Yes"]] as Rows) : []),
     ["Agreement version", AGREEMENT_VERSION],
     ["Reference", reference],
     ...(who === "gym" ? ([["Signed from IP address", ip]] as Rows) : []),
@@ -235,7 +205,7 @@ function signedCopyEmail(app: Application, reference: string, signedAt: string, 
     who === "member" ? "Your signed membership agreement" : `Signed agreement: ${p.firstName} ${p.lastName}`,
     intro +
       section("Membership summary", summaryRows(app, q)) +
-      section("Members", members) +
+      section("Member", members) +
       section("Signature", signature) +
       `<p style="border:3px solid #141111;padding:10px;font-weight:bold;font-size:14px;margin-top:20px">${escapeHtml(rightToCancel)}</p>` +
       `<h2 style="font-size:15px;margin:24px 0 8px;color:#8B1E22;text-transform:uppercase;letter-spacing:1px">Full agreement</h2>` +
@@ -248,7 +218,7 @@ function signedCopyEmail(app: Application, reference: string, signedAt: string, 
     "MEMBERSHIP SUMMARY",
     rowsText(summaryRows(app, q)),
     "",
-    "MEMBERS",
+    "MEMBER",
     rowsText(members),
     "",
     "SIGNATURE",

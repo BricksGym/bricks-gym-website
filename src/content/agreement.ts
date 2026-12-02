@@ -14,11 +14,11 @@
  *  Text in **double asterisks** is shown in bold.
  * ============================================================================
  */
-import { additionalMember, afterTerm, business, fees, plans, rules } from "@/config/gym";
+import { afterTerm, business, fees, plans, rules } from "@/config/gym";
 import { earlyCancellationText, formatMoney, hasEnrollmentDeal, money, plansWithoutAnnualFee, quote } from "@/lib/pricing";
 import { ordinal } from "@/lib/fee-list";
 
-export const AGREEMENT_VERSION = "DRAFT 2026-11-25";
+export const AGREEMENT_VERSION = "DRAFT 2026-12-02";
 
 export type AgreementSection = {
   id: string;
@@ -42,9 +42,8 @@ export function agreementSections(): AgreementSection[] {
       id: "parties",
       title: "About this agreement",
       body: [
-        `This Membership Agreement is between ${business.legalName}, doing business as ${gym}, ${business.address.street}, ${business.address.city}, ${business.address.state} ${business.address.zip} ("the Gym", "we"), and the member(s) named on the membership record ("you").`,
-        "The **Primary member** is the person who signs this agreement. The Primary member is financially responsible for all additional members on the membership.",
-        "The membership record lists: membership number, Primary member number, each member's name, birthdate, mailing address, phone numbers, email, driver's license number (a parent or guardian's if the member is a minor), the plan and term, the enrollment fee, first and last month's dues, total paid at signing, and the payment schedule (number of payments, monthly amount and first payment date).",
+        `This Membership Agreement is between ${business.legalName}, doing business as ${gym}, ${business.address.street}, ${business.address.city}, ${business.address.state} ${business.address.zip} ("the Gym", "we"), and the member named on the membership record ("you").`,
+        "The membership record lists: membership number, the member's name, birthdate, mailing address, phone numbers, email, driver's license number (a parent or guardian's if the member is a minor), the plan and term, the enrollment fee, first and last month's dues, total paid at signing, and the payment schedule (number of payments, monthly amount and first payment date).",
       ],
     },
 
@@ -63,11 +62,10 @@ export function agreementSections(): AgreementSection[] {
             .map((l) => l.label.replace(/ \(.*\)$/, "").toLowerCase())
             .join(" + ");
           const annual = p.annualFee
-            ? `${money(f.annualClubImprovement.amount)}${f.annualClubImprovement.perMember ? " per member" : ""} a year`
+            ? `${money(f.annualClubImprovement.amount)} a year`
             : "none";
           return `- **${p.name}**${p.badge ? ` (${p.badge})` : ""}${p.termMonths ? "" : " (no minimum term)"}: ${money(p.monthlyDues)} a month. Enrollment fee: ${enrollment}. Due at signing: ${formatMoney(q.dueTodayCents)} (${signup}). Annual fee: ${annual}. Cancellation fee (before the term ends): ${earlyCancellationText(p).toLowerCase() === "none" ? "none" : earlyCancellationText(p)}.`;
         }),
-        `Each additional member on the same membership adds ${plans.map((p) => `${money(additionalMember.monthlyDues[p.id])} a month on ${p.name}`).join(", ")}${additionalMember.enrollmentFee > 0 ? `, plus a ${money(additionalMember.enrollmentFee)} enrollment fee` : ", with no enrollment fee"}.`,
         "Other fees, such as freezes, returned payments and late charges, are described below.",
       ],
     },
@@ -109,7 +107,7 @@ export function agreementSections(): AgreementSection[] {
       title: "4. Annual fee",
       initial: true,
       body: [
-        `An annual fee of ${money(f.annualClubImprovement.amount)}${f.annualClubImprovement.perMember ? " per member" : ""} is charged once a year. Your billing month is shown on your membership record. The Primary member pays this fee for all additional members.${plansWithoutAnnualFee() ? ` This fee is not charged on ${plansWithoutAnnualFee()} memberships.` : ""}`,
+        `An annual fee of ${money(f.annualClubImprovement.amount)} is charged once a year. Your billing month is shown on your membership record.${plansWithoutAnnualFee() ? ` This fee is not charged on ${plansWithoutAnnualFee()} memberships.` : ""}`,
       ],
     },
     {
@@ -117,7 +115,7 @@ export function agreementSections(): AgreementSection[] {
       title: "5. Non-payment",
       initial: true,
       body: [
-        `If ${f.collections.consecutiveMonthsUnpaid} consecutive months go unpaid, or the past-due balance is more than ${money(f.collections.pastDueSinglePlan)} on a single membership (${money(f.collections.pastDueMultiplePlan)} on a membership with additional members), the account may be sent to a collection agency for the past-due balance plus the remaining months of the term, cancellation fees and collection fees.`,
+        `If ${f.collections.consecutiveMonthsUnpaid} consecutive months go unpaid, or the past-due balance is more than ${money(f.collections.pastDue)}, the account may be sent to a collection agency for the past-due balance plus the remaining months of the term, cancellation fees and collection fees.`,
       ],
     },
     {
@@ -303,7 +301,7 @@ export function agreementSections(): AgreementSection[] {
       body: [
         "By signing, you confirm that you have read this agreement, including the right-to-cancel notice, and received a copy.",
         "You may sign this agreement in person or electronically. When you sign online, typing your full name and checking the electronic-signature box is your signature, and your initials are recorded for each section marked for initials. A copy of the signed agreement is emailed to you right away.",
-        "- Primary member signature and date",
+        "- Member signature and date",
         "- Parent or guardian signature and date (if a member is under 18)",
         `- ${gym} representative signature and date`,
       ],
