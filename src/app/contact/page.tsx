@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { business } from "@/config/gym";
+import { business, clubSystems } from "@/config/gym";
+import { ClubSystemsWidget } from "@/components/ClubSystemsWidget";
 import { MapEmbed } from "@/components/MapEmbed";
 import { Eyebrow, H2, PageHero, Section } from "@/components/ui";
 import { ContactForm } from "./ContactForm";
@@ -49,6 +50,16 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
+      {clubSystems.widgets.guestSignup && (
+        <Section tone="paper">
+          <div className="mx-auto max-w-xl">
+            <Eyebrow>Thinking about joining?</Eyebrow>
+            <H2>Leave your info</H2>
+            <p className="mt-3 text-iron">Our team will reach out to answer your questions and set up a visit.</p>
+            <ClubSystemsWidget kind="guest-signup" className="mt-6" />
+          </div>
+        </Section>
+      )}
     </>
   );
 }
