@@ -70,15 +70,13 @@ export const business = {
 // ---------------------------------------------------------------------------
 /** From a 2026 online listing for this location — confirm before launch. */
 export const hours: { days: string; open: string; close: string }[] = [
-  { days: "Monday – Thursday", open: "5:00 AM", close: "11:00 PM" },
-  { days: "Friday", open: "5:00 AM", close: "10:00 PM" },
+  { days: "Monday – Friday", open: "3:00 AM", close: "11:00 PM" },
   { days: "Saturday", open: "6:00 AM", close: "8:00 PM" },
   { days: "Sunday", open: "8:00 AM", close: "8:00 PM" },
 ];
 /** Same hours in Google's format (used for search results). Keep in sync. */
 export const hoursForGoogle = [
-  { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "05:00", closes: "23:00" },
-  { dayOfWeek: ["Friday"], opens: "05:00", closes: "22:00" },
+  { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "03:00", closes: "23:00" },
   { dayOfWeek: ["Saturday"], opens: "06:00", closes: "20:00" },
   { dayOfWeek: ["Sunday"], opens: "08:00", closes: "20:00" },
 ];
