@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TopBar } from "@/components/TopBar";
 import { Logo } from "@/components/Logo";
-import { memberLoginHref } from "@/lib/links";
+import { memberLink } from "@/lib/links";
 
 const alfa = Alfa_Slab_One({ weight: "400", subsets: ["latin"], variable: "--font-alfa", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", display: "swap" });
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c") }}
         />
         <TopBar />
-        <Header logo={<Logo priority className="w-32 sm:w-40" />} memberLoginHref={memberLoginHref()} />
+        <Header logo={<Logo priority className="w-32 sm:w-40" />} memberLink={memberLink()} />
         <main id="main" className="flex-1">
           {children}
         </main>

@@ -16,7 +16,7 @@ export type WidgetKind = "guest-signup";
 
 const WIDGETS: Record<WidgetKind, { title: string; script: string; element: () => string; enabled: () => boolean }> = {
   "guest-signup": {
-    title: "Interested in joining",
+    title: "Add your info",
     script: `${CDN}/prospect_widget/1.0/js/prospect-widget.js`,
     element: () =>
       `<cs-prospect-widget company-id="${attr(clubSystems.widgets.companyId)}" site-number="${attr(clubSystems.widgets.siteNumber)}"></cs-prospect-widget>`,

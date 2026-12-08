@@ -15,9 +15,14 @@ export function joinHref(plan: PlanId | "day-pass"): string {
   return `/join?plan=${plan}`;
 }
 
-/** Club Systems member portal, or null until you add the link (then "Member Login" appears). */
-export function memberLoginHref(): string | null {
-  return clubSystems.memberPortalUrl || null;
+/**
+ * The members link in the header and footer: the Club Systems member portal if
+ * set, otherwise our Member Info page (a Club Systems form), otherwise nothing.
+ */
+export function memberLink(): { href: string; label: string } | null {
+  if (clubSystems.memberPortalUrl) return { href: clubSystems.memberPortalUrl, label: "Member Login" };
+  if (clubSystems.widgets.guestSignup) return { href: "/members", label: "Member Info" };
+  return null;
 }
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);

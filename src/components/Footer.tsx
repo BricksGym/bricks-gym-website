@@ -2,11 +2,11 @@ import Link from "next/link";
 import { business, clubSystems } from "@/config/gym";
 import { Logo } from "@/components/Logo";
 import { HoursTable } from "@/components/HoursTable";
-import { memberLoginHref, nav, cancelEmailHref } from "@/lib/links";
+import { memberLink, nav, cancelEmailHref, isExternal } from "@/lib/links";
 
 export function Footer() {
   const { address, social } = business;
-  const loginHref = memberLoginHref();
+  const members = memberLink();
   const socials = [
     { href: social.instagram, label: "Instagram" },
     { href: social.facebook, label: "Facebook" },
@@ -64,10 +64,10 @@ export function Footer() {
         <div>
           <h2 className="stamp text-sm text-bone">Members</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {loginHref && (
+            {members && (
               <li>
-                <a href={loginHref} rel="noopener" className="hover:text-bone">
-                  Member Login
+                <a href={members.href} rel={isExternal(members.href) ? "noopener" : undefined} className="hover:text-bone">
+                  {members.label}
                 </a>
               </li>
             )}

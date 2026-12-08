@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { business } from "@/config/gym";
+import { business, clubSystems } from "@/config/gym";
 import { show } from "@/lib/links";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(show.about ? ["/about"] : []),
     "/faq",
     "/contact",
+    ...(clubSystems.widgets.guestSignup ? ["/members"] : []),
     "/legal/membership-terms",
     "/legal/privacy",
     "/legal/waiver",

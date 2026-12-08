@@ -278,7 +278,7 @@ export const onlineApplication = {
  */
 export const clubSystems = {
   /** Member Portal link (billing, update card, freeze, cancel). */
-  memberPortalUrl: "https://portal.healthclubsystems.com",
+  memberPortalUrl: "", // PLACEHOLDER
   /** Member Portal App store links. */
   appStoreUrl: "", // PLACEHOLDER
   googlePlayUrl: "", // PLACEHOLDER
@@ -291,7 +291,7 @@ export const clubSystems = {
   widgets: {
     companyId: "25",
     siteNumber: "1",
-    /** "Interested in joining?" form on the Contact page. Saves people into Club Systems as prospects. */
+    /** "Add your info" form on the Member Info page (/members). Saves what people type straight into Club Systems. */
     guestSignup: true,
   },
   /**
@@ -307,7 +307,7 @@ export const clubSystems = {
     "day-pass": "",
   } as Record<PlanId | "day-pass", string>,
   /** Web address Club Systems pages are served from (for security settings). */
-  allowedOrigins: ["https://portal.healthclubsystems.com", "https://clubs.healthclubsystems.com"] as string[],
+  allowedOrigins: [] as string[], // PLACEHOLDER e.g. ["https://xyz.healthclubsystems.com"]
 };
 
 // ---------------------------------------------------------------------------

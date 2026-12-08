@@ -7,11 +7,11 @@ import { nav, isExternal } from "@/lib/links";
 import { buttonClass } from "@/components/ui";
 import { track } from "@/lib/analytics";
 
-export function Header({ logo, memberLoginHref }: { logo: ReactNode; memberLoginHref: string | null }) {
+export function Header({ logo, memberLink }: { logo: ReactNode; memberLink: { href: string; label: string } | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
-  const loginProps = memberLoginHref && isExternal(memberLoginHref) ? { rel: "noopener" } : {};
+  const loginProps = memberLink && isExternal(memberLink.href) ? { rel: "noopener" } : {};
 
   return (
     <header className="sticky top-0 z-40 border-b-4 border-brick bg-white">
@@ -43,14 +43,14 @@ export function Header({ logo, memberLoginHref }: { logo: ReactNode; memberLogin
         </nav>
 
         <div className="flex items-center gap-3">
-          {memberLoginHref && (
+          {memberLink && (
             <a
-              href={memberLoginHref}
+              href={memberLink.href}
               {...loginProps}
-              onClick={() => track("Member Login Click")}
+              onClick={() => track(`${memberLink.label} Click`)}
               className="hidden font-condensed text-sm font-semibold uppercase tracking-wider text-ink underline decoration-brick decoration-2 underline-offset-4 hover:text-brick sm:inline"
             >
-              Member Login
+              {memberLink.label}
             </a>
           )}
           <Link
@@ -92,10 +92,10 @@ export function Header({ logo, memberLoginHref }: { logo: ReactNode; memberLogin
                 </Link>
               </li>
             ))}
-            {memberLoginHref && (
+            {memberLink && (
               <li>
-                <a href={memberLoginHref} {...loginProps} onClick={close} className="block py-3 text-brick">
-                  Member Login →
+                <a href={memberLink.href} {...loginProps} onClick={close} className="block py-3 text-brick">
+                  {memberLink.label} →
                 </a>
               </li>
             )}
