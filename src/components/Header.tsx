@@ -7,11 +7,11 @@ import { nav, isExternal } from "@/lib/links";
 import { buttonClass } from "@/components/ui";
 import { track } from "@/lib/analytics";
 
-export function Header({ logo, memberLink }: { logo: ReactNode; memberLink: { href: string; label: string } | null }) {
+export function Header({ logo, memberLoginHref }: { logo: ReactNode; memberLoginHref: string | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
-  const loginProps = memberLink && isExternal(memberLink.href) ? { rel: "noopener" } : {};
+  const loginProps = memberLoginHref && isExternal(memberLoginHref) ? { rel: "noopener" } : {};
 
   return (
     <header className="sticky top-0 z-40 border-b-4 border-brick bg-white">
@@ -43,14 +43,14 @@ export function Header({ logo, memberLink }: { logo: ReactNode; memberLink: { hr
         </nav>
 
         <div className="flex items-center gap-3">
-          {memberLink && (
+          {memberLoginHref && (
             <a
-              href={memberLink.href}
+              href={memberLoginHref}
               {...loginProps}
-              onClick={() => track(`${memberLink.label} Click`)}
+              onClick={() => track("Member Login Click")}
               className="hidden font-condensed text-sm font-semibold uppercase tracking-wider text-ink underline decoration-brick decoration-2 underline-offset-4 hover:text-brick sm:inline"
             >
-              {memberLink.label}
+              Member Login
             </a>
           )}
           <Link
@@ -92,10 +92,10 @@ export function Header({ logo, memberLink }: { logo: ReactNode; memberLink: { hr
                 </Link>
               </li>
             ))}
-            {memberLink && (
+            {memberLoginHref && (
               <li>
-                <a href={memberLink.href} {...loginProps} onClick={close} className="block py-3 text-brick">
-                  {memberLink.label} →
+                <a href={memberLoginHref} {...loginProps} onClick={close} className="block py-3 text-brick">
+                  Member Login →
                 </a>
               </li>
             )}

@@ -285,16 +285,6 @@ export const clubSystems = {
   /** Class scheduling widget link (shown on the Classes page). */
   schedulingWidgetUrl: "", // PLACEHOLDER
   /**
-   * Club Systems widgets (Setup > Guest Widget in Club Systems).
-   * companyId is our club number in Club Systems. Set a widget to false to hide it.
-   */
-  widgets: {
-    companyId: "25",
-    siteNumber: "1",
-    /** "Add your info" form on the Member Info page (/members). Saves what people type straight into Club Systems. */
-    guestSignup: true,
-  },
-  /**
    * Club Systems "Join Now Page" link per plan. While these are empty, Join
    * buttons open our own online application, which emails you the details to
    * enter into Club Systems yourself.
