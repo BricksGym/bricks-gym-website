@@ -18,7 +18,7 @@ import { afterTerm, business, fees, plans, rules } from "@/config/gym";
 import { earlyCancellationText, formatMoney, hasEnrollmentDeal, money, plansWithoutAnnualFee, quote } from "@/lib/pricing";
 import { ordinal } from "@/lib/fee-list";
 
-export const AGREEMENT_VERSION = "DRAFT 2026-12-02";
+export const AGREEMENT_VERSION = "DRAFT 2026-12-21";
 
 export type AgreementSection = {
   id: string;

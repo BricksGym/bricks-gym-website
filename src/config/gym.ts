@@ -37,7 +37,7 @@ export const business = {
   /** Shown as "Formerly ___" in the bar at the top of every page. Empty ("") = hidden. */
   formerName: "Body Zone",
   /** Legal owner name for contracts and the privacy policy. */
-  legalName: "[LEGAL BUSINESS NAME — PLACEHOLDER]", // PLACEHOLDER (still changing)
+  legalName: "Body Zone Health and Fitness Club",
   tagline: "Old-school iron. Watsonville strong.",
   description:
     "Bricks Gym is an independent, family-friendly gym on Main Street in Watsonville, CA, with free weights and cardio.",

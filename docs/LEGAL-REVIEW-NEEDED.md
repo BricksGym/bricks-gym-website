@@ -30,7 +30,7 @@ Not legal advice. These items need a California attorney's review before launch.
 16. **Driver's license numbers:** collected online and emailed to the gym. Under California data-breach law, these count as personal information. Review storage, the practice of deleting each email after entry, and breach-notice obligations.
 17. **Privacy policy** (`/legal/privacy`): review, including whether the CCPA/CPRA applies.
 18. **Liability waiver** (`/legal/waiver`) for day-pass visitors.
-19. **Legal business name:** placeholder until the entity is final.
+19. **Legal business name:** set to "Body Zone Health and Fitness Club" (2026-12-21). Confirm it matches the business registration exactly, including any "LLC" or "Inc."
 
 ## Accessibility
 
