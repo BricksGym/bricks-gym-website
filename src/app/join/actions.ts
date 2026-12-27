@@ -7,6 +7,7 @@ import { ageOn } from "@/lib/age";
 import { formatMoney, hasEnrollmentDeal, money, quote, type Quote } from "@/lib/pricing";
 import { annualFeeMonth, autoDraft, formatYmd, gymToday } from "@/lib/billing";
 import { emailLayout, escapeHtml, rowsTable, rowsText, sendEmail } from "@/lib/server/email";
+import { fillPaperAgreement } from "@/lib/server/paper-agreement";
 import { clientIp, formatTimestamp, rateLimited, referenceId, verifyTurnstile } from "@/lib/server/guard";
 
 export type SubmitResult =
@@ -47,8 +48,16 @@ export async function submitApplication(input: unknown): Promise<SubmitResult> {
 
   const reference = referenceId();
   const signedAt = formatTimestamp();
+  // The paper form, filled in and ready to print. If it can't be made, the
+  // sign-up still goes through and the email says so.
+  let paperForm: Uint8Array | null = null;
   try {
-    await sendEmail(setupEmail(app, reference, signedAt));
+    paperForm = await fillPaperAgreement(app, { reference, signedAt, today: gymToday() });
+  } catch (e) {
+    console.error(`Printable form not made for ${reference}: ${e instanceof Error ? e.name : "error"}`);
+  }
+  try {
+    await sendEmail(setupEmail(app, reference, signedAt, paperForm));
   } catch {
     return {
       ok: false,
@@ -94,11 +103,21 @@ function summaryRows(app: Application, q: Quote): Rows {
 const section = (title: string, rows: Rows) =>
   `<h2 style="font-size:15px;margin:24px 0 8px;color:#8B1E22;text-transform:uppercase;letter-spacing:1px">${escapeHtml(title)}</h2>${rowsTable(rows)}`;
 
+/** "Membership form - Ana Lopez.pdf", with only characters that are safe in a file name. */
+function formFilename(first: string, last: string): string {
+  const safe = `${first} ${last}`
+    .normalize("NFD")
+    .replace(/[^A-Za-z0-9 -]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return `Membership form${safe ? ` - ${safe}` : ""}.pdf`;
+}
+
 /**
  * For the gym: everything needed to enter the member in Club Systems, in the
  * order of the paper form. Contains the driver's license number.
  */
-function setupEmail(app: Application, reference: string, signedAt: string) {
+function setupEmail(app: Application, reference: string, signedAt: string, paperForm: Uint8Array | null) {
   const q = quote(app.plan);
   const p = app.primary;
   const addr = `${p.street}, ${p.city}, ${p.state} ${p.zip}`;
@@ -130,13 +149,17 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
     ["Reference", reference],
   ];
 
+  const printStep = paperForm
+    ? "Print the attached membership form (2 pages, front and back). It's already filled in."
+    : "The printable form couldn't be made this time. Fill in a blank membership form from the details below.";
+
   const html = emailLayout(
     `New member sign-up: ${p.firstName} ${p.lastName}`,
     `<p style="font-size:14px;background:#FFF4E5;border:1px solid #F0C27B;padding:10px">
-      <strong>To do:</strong> 1) Enter this member in Club Systems and assign the member number.
-      2) Call ${escapeHtml(fmtPhone(p.cellPhone))} to take their payment card over the phone and enter it directly into Club Systems.
-      3) Let them know they can come in.
-      <br><strong>This email contains a driver's license number: delete it once entered.</strong>
+      <strong>To do:</strong> 1) ${escapeHtml(printStep)}
+      2) Enter this member in Club Systems, assign the member number and write it on the form.
+      3) Take their payment details in person, or call ${escapeHtml(fmtPhone(p.cellPhone))}, and enter them directly into Club Systems.
+      <br><strong>This email and the attached form contain a driver's license number: delete the email once the member is entered and the form is printed.</strong>
       Keep the separate "Signed agreement" email on file.</p>` +
       section("Membership summary", membership) +
       section("Member", member) +
@@ -144,6 +167,8 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
   );
   const text = [
     `NEW MEMBER SIGN-UP (${reference})`,
+    "",
+    printStep,
     "",
     "MEMBERSHIP SUMMARY",
     rowsText(membership),
@@ -161,6 +186,7 @@ function setupEmail(app: Application, reference: string, signedAt: string) {
     html,
     text,
     replyTo: p.email,
+    ...(paperForm ? { attachments: [{ filename: formFilename(p.firstName, p.lastName), content: paperForm }] } : {}),
   };
 }
 

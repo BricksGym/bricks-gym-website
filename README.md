@@ -6,7 +6,7 @@ The public website for Bricks Gym, 1810 Main Street, Watsonville, CA.
 
 - **The website is the shop window.** It shows plans, prices, hours, FAQ and legal terms.
 - **Joining:** visitors pick a plan, fill in their details, read the full membership agreement, initial each section and sign by typing their name. You get two emails at `inboxEmail`:
-  1. **"New member sign-up"**: everything to enter into **Club Systems**, in the order of the paper form, with the **member number left blank**. It includes the driver's license number, so delete it once entered.
+  1. **"New member sign-up"**: everything to enter into **Club Systems**, in the order of the paper form, with the **member number left blank**. It includes the driver's license number, so delete it once entered. The paper membership form is **attached as a PDF, already filled in and ready to print** (front and back). Membership number and bank/card details are left blank to write in by hand.
   2. **"Signed agreement (keep on file)"**: the signed agreement with initials, date and time. The member gets the same copy.
 
   Then call the member, take their card over the phone, type it straight into Club Systems, and tell them to come in.

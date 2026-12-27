@@ -18,6 +18,7 @@ export type Email = {
   html: string;
   text: string;
   replyTo?: string;
+  attachments?: { filename: string; content: Uint8Array }[];
 };
 
 export async function sendEmail(email: Email): Promise<void> {
@@ -42,6 +43,14 @@ export async function sendEmail(email: Email): Promise<void> {
       html: email.html,
       text: email.text,
       ...(email.replyTo ? { reply_to: email.replyTo } : {}),
+      ...(email.attachments?.length
+        ? {
+            attachments: email.attachments.map((a) => ({
+              filename: a.filename,
+              content: Buffer.from(a.content).toString("base64"),
+            })),
+          }
+        : {}),
     }),
   });
   if (!res.ok) {
@@ -59,6 +68,9 @@ async function saveLocally(email: Email) {
   const file = path.join(dir, `${stamp}-${slug}.html`);
   const header = `<p style="font:13px monospace;background:#eee;padding:8px">LOCAL TEST — not sent.<br>To: ${escapeHtml(email.to)}<br>Subject: ${escapeHtml(email.subject)}</p>`;
   await writeFile(file, header + email.html, "utf8");
+  for (const a of email.attachments ?? []) {
+    await writeFile(path.join(dir, `${stamp}-${a.filename}`), a.content);
+  }
   console.log(`[dev] Email saved to .local-submissions/${path.basename(file)} (not sent)`);
 }
 

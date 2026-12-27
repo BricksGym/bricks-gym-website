@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // The blank paper form that online sign-ups are printed onto (src/lib/server/paper-agreement.ts).
+  outputFileTracingIncludes: {
+    "/join": ["./print/bricks-gym-membership-agreement.pdf"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
