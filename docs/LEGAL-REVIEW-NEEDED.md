@@ -4,7 +4,7 @@ Not legal advice. These items need a California attorney's review before launch.
 
 ## Health Studio Services Contract Law (Civ. Code §1812.80 et seq.)
 
-1. **Right to cancel.** The old paper form's 24-hour cancellation window has been replaced with a 5-business-day right to cancel (excluding Sundays and holidays), with a refund within 10 days. Confirm the exact statutory wording, type size (at least 10-point bold) and placement near the signature line.
+1. **Right to cancel.** The old paper form's 24-hour cancellation window has been replaced with a 5-business-day right to cancel (excluding Sundays and holidays), with a refund within 10 days, less usage fees for the days the member visited (added 2026-12-30). Confirm that charge, what amount per visit is allowed (Civil Code 1812.85 allows payment for services received, and also has a pro rata rule) and whether the amount must be stated. Confirm the exact statutory wording, type size (at least 10-point bold) and placement near the signature line.
 2. **Existing members** signed agreements with the 24-hour clause. Ask whether they need notice or any correction.
 3. **Death and disability; moving more than 25 miles.** Confirm that the $99 relocation fee and the $149 medical-cancellation fee are allowed, given the statute's cancellation rights for these events.
 4. **Payment term vs. contract term.** Confirm the post-term month-to-month continuation complies. (Last month's dues are no longer collected up front.)

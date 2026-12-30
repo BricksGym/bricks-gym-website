@@ -87,7 +87,7 @@ function faqs(): Faq[] {
     },
     {
       q: "How do I cancel?",
-      a: `Cancel in person at the front desk, by email from the address on your account (use the button below for a ready-to-send cancellation email), or by mail to ${business.noticeAddress}. Memberships end with ${afterTerm.noticeDays} days' written notice. If you're still within your initial term, the cancellation fee for your plan applies. New members can cancel for a full refund within ${rules.rightToCancelBusinessDays} business days of signing (not counting Sundays and holidays).`,
+      a: `Cancel in person at the front desk, by email from the address on your account (use the button below for a ready-to-send cancellation email), or by mail to ${business.noticeAddress}. Memberships end with ${afterTerm.noticeDays} days' written notice. If you're still within your initial term, the cancellation fee for your plan applies. New members can cancel within ${rules.rightToCancelBusinessDays} business days of signing (not counting Sundays and holidays) and get back what they paid, less usage fees for the days they visited the gym.`,
       link: { href: cancelEmailHref(), label: "Email us to cancel" },
     },
     {

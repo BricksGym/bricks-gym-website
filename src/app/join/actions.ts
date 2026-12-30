@@ -215,7 +215,7 @@ function signedCopyEmail(app: Application, reference: string, signedAt: string, 
   const cancelDay =
     ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh"][rules.rightToCancelBusinessDays] ??
     String(rules.rightToCancelBusinessDays);
-  const rightToCancel = `YOUR RIGHT TO CANCEL: You may cancel this agreement for a full refund before midnight of the ${cancelDay} business day after the date you signed it, not counting Sundays and holidays. To cancel, deliver or mail a signed and dated notice to ${business.noticeAddress}, or email ${business.email || business.inboxEmail}.`;
+  const rightToCancel = `YOUR RIGHT TO CANCEL: You may cancel this agreement before midnight of the ${cancelDay} business day after the date you signed it, not counting Sundays and holidays. We'll refund what you paid, less usage fees for the days you visited the gym. To cancel, deliver or mail a signed and dated notice to ${business.noticeAddress}, or email ${business.email || business.inboxEmail}.`;
   const agreement = agreementPlainText({ initials: app.initials });
   const steps = onlineApplication.nextSteps;
 

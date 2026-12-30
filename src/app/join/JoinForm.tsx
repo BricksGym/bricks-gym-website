@@ -419,10 +419,11 @@ export function JoinForm() {
               {/* Right to cancel, auto-renewal and other consents */}
               <section className="space-y-4">
                 <div className="rounded-md border-4 border-ink p-4 text-[15px] font-bold text-ink">
-                  Your right to cancel: you may cancel this agreement for a full refund before midnight of the{" "}
+                  Your right to cancel: you may cancel this agreement before midnight of the{" "}
                   {["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh"][rules.rightToCancelBusinessDays] ??
                     rules.rightToCancelBusinessDays}{" "}
-                  business day after you sign it, not counting Sundays and holidays. Section 9 of the agreement explains how.
+                  business day after you sign it, not counting Sundays and holidays. We&apos;ll refund what you paid,
+                  less usage fees for the days you visited the gym. Section 9 of the agreement explains how.
                 </div>
                 <Checkbox
                   name="agreeAutoRenew"

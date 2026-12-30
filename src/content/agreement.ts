@@ -18,7 +18,7 @@ import { afterTerm, business, fees, plans, rules } from "@/config/gym";
 import { earlyCancellationText, formatMoney, hasEnrollmentDeal, money, plansWithoutAnnualFee, quote } from "@/lib/pricing";
 import { ordinal } from "@/lib/fee-list";
 
-export const AGREEMENT_VERSION = "DRAFT 2026-12-21";
+export const AGREEMENT_VERSION = "DRAFT 2026-12-30";
 
 export type AgreementSection = {
   id: string;
@@ -155,7 +155,7 @@ export function agreementSections(): AgreementSection[] {
       emphasized: true,
       body: [
         `**YOU, THE BUYER, MAY CANCEL THIS AGREEMENT AT ANY TIME BEFORE MIDNIGHT OF THE GYM'S ${["", "FIRST", "SECOND", "THIRD", "FOURTH", "FIFTH", "SIXTH", "SEVENTH"][rules.rightToCancelBusinessDays] ?? rules.rightToCancelBusinessDays} BUSINESS DAY AFTER THE DATE YOU SIGN IT, EXCLUDING SUNDAYS AND HOLIDAYS.**`,
-        `**To cancel, deliver or mail a signed and dated notice stating that you are cancelling this agreement to: ${business.noticeAddress}, or email it to ${business.email || "[GYM EMAIL — PLACEHOLDER]"}. If you cancel within this period, all money you paid will be refunded within 10 days of our receiving your notice.**`,
+        `**To cancel, deliver or mail a signed and dated notice stating that you are cancelling this agreement to: ${business.noticeAddress}, or email it to ${business.email || "[GYM EMAIL — PLACEHOLDER]"}. If you cancel within this period, all money you paid will be refunded within 10 days of our receiving your notice, less usage fees for the days you visited the gym.**`,
       ],
     },
     {
