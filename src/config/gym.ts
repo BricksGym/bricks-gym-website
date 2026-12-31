@@ -208,7 +208,8 @@ export const fees = {
     maxMonthsPerYear: 3,
     medicalHoldMaxMonths: 6, // free with a doctor's note
   },
-  medicalCancellation: { fee: 149, orRemainingDuesIfLess: true },
+  /** 0 = free with a doctor's note. */
+  medicalCancellation: { fee: 0, orRemainingDuesIfLess: false },
   relocationCancellation: { fee: 99, minMiles: 25 },
   returnedPayment: 15,
   lateCharge: { amount: 10, afterDays: 10 },
@@ -242,7 +243,7 @@ export const billing = {
 // 6. MEMBERSHIP RULES
 // ---------------------------------------------------------------------------
 export const rules = {
-  minimumAge: 14,
+  minimumAge: 12,
   /** Members under this age need a parent/guardian signature. */
   adultAge: 18,
   /** Members up to and including this age must be accompanied by a parent. */

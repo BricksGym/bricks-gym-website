@@ -22,6 +22,7 @@ Send these to Club Systems (office@healthclubsystems.com, 800-227-6194) after yo
   - Members who signed up before these prices keep the prices and fees they signed for
   - Monthly auto-draft: sign-ups on the 8th–22nd drafted on the 14th of each month (starting next month); sign-ups on the 23rd–7th drafted on the last day of each month (starting at the end of next month)
 - [ ] Add the 6-month early cancellation fee ($149 or remaining dues, whichever is less); keep 12-month ($199 or remaining dues, whichever is less) and 24-month ($299).
+- [ ] Medical cancellation is **free** with a doctor's note (was $149). Minimum age is **12** (was 14); ages 12–16 must come with a parent or guardian.
 - [ ] Replace the 24-hour right to cancel with the **5-business-day** notice, in bold, near the signature line. The refund is less usage fees for the days the member visited.
 - [ ] Add a **separate, unchecked auto-renewal consent** (checkbox or initials), and store proof of it.
 - [ ] Keep the initials for each section, plus the member, parent/guardian and gym signatures.

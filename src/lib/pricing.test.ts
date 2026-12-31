@@ -56,12 +56,12 @@ describe("quote", () => {
 
 describe("ageStatus", () => {
   const today = new Date(2026, 10, 25); // Nov 25, 2026
-  it("rejects under 14", () => {
-    expect(ageStatus("2013-01-01", today).kind).toBe("too-young");
+  it("rejects under 12", () => {
+    expect(ageStatus("2014-11-26", today).kind).toBe("too-young");
   });
-  it("flags 14–16 as needing a parent present", () => {
-    const s = ageStatus("2012-11-25", today); // turns 14 today
-    expect(s).toEqual({ kind: "minor", age: 14, mustBeAccompanied: true });
+  it("flags 12–16 as needing a parent present", () => {
+    const s = ageStatus("2014-11-25", today); // turns 12 today
+    expect(s).toEqual({ kind: "minor", age: 12, mustBeAccompanied: true });
   });
   it("17-year-olds need a guardian signature but not an escort", () => {
     expect(ageStatus("2009-06-01", today)).toEqual({ kind: "minor", age: 17, mustBeAccompanied: false });

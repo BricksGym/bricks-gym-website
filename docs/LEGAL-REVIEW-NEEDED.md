@@ -6,7 +6,7 @@ Not legal advice. These items need a California attorney's review before launch.
 
 1. **Right to cancel.** The old paper form's 24-hour cancellation window has been replaced with a 5-business-day right to cancel (excluding Sundays and holidays), with a refund within 10 days, less usage fees for the days the member visited (added 2026-12-30). Confirm that charge, what amount per visit is allowed (Civil Code 1812.85 allows payment for services received, and also has a pro rata rule) and whether the amount must be stated. Confirm the exact statutory wording, type size (at least 10-point bold) and placement near the signature line.
 2. **Existing members** signed agreements with the 24-hour clause. Ask whether they need notice or any correction.
-3. **Death and disability; moving more than 25 miles.** Confirm that the $99 relocation fee and the $149 medical-cancellation fee are allowed, given the statute's cancellation rights for these events.
+3. **Death and disability; moving more than 25 miles.** Medical cancellation is now free with a doctor's note (it was $149). Confirm that the $99 relocation fee is allowed ($50 once more than half the term has passed, Civil Code 1812.89(b)(2)), given the statute's cancellation rights for these events.
 4. **Payment term vs. contract term.** Confirm the post-term month-to-month continuation complies. (Last month's dues are no longer collected up front.)
 4a. **Crossed-out enrollment fee.** The 24-month plan shows the usual $49.99 enrollment fee crossed out next to $0, on the website and the printed sheet. Confirm $49.99 is a price actually charged, so the former-price comparison is accurate (California and FTC rules).
 4b. **Rates note.** The website and printed sheet say "January 2027 rates. Prices subject to change." Confirm price changes for existing members follow the 7–30 day notice in the agreement.
@@ -27,7 +27,7 @@ Not legal advice. These items need a California attorney's review before launch.
 12. **Early cancellation fees:** 6-month ($149 or remaining dues, whichever is less), 12-month ($199 or remaining dues, whichever is less), 24-month ($299: confirm whether "or remaining dues, whichever is less" applies).
 13. **Arbitration (disputes over $1,000, AAA, jury waiver).** The draft references AAA's Consumer Arbitration Rules. Review enforceability and the fees the business would owe.
 14. **Collections** (3 months unpaid or a past-due balance over $100) and **default acceleration** (Condition 13).
-15. **Minors:** members aged 14–17 can't be bound by contract. Online sign-up is 18 and older only; ages 14–17 sign up at the front desk with a parent or guardian on the paper agreement. Confirm the guardian signature and responsibility language.
+15. **Minors:** members aged 12–17 can't be bound by contract. Online sign-up is 18 and older only; ages 12–17 sign up at the front desk with a parent or guardian on the paper agreement. Confirm the guardian signature and responsibility language.
 16. **Driver's license numbers:** collected online and emailed to the gym. Under California data-breach law, these count as personal information. Review storage, the practice of deleting each email after entry, and breach-notice obligations.
 17. **Privacy policy** (`/legal/privacy`): review, including whether the CCPA/CPRA applies.
 18. **Liability waiver** (`/legal/waiver`) for day-pass visitors.

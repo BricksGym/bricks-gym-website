@@ -239,7 +239,7 @@ export function agreementSections(): AgreementSection[] {
       title: "Conditions 10. Freezing your membership",
       body: [
         `You may freeze your membership for ${f.freeze.minMonths} to ${f.freeze.maxMonthsPerYear} months per year at ${money(f.freeze.perMonth)} per month, paid in advance. A medical hold is free for up to ${f.freeze.medicalHoldMaxMonths} months with a doctor's note. You may not use the Gym while frozen, and frozen months do not count toward your term.`,
-        `If a medical condition prevents you from using the Gym, you may cancel with a doctor's note for ${earlyCancellationLike(f.medicalCancellation)}.`,
+        `If a medical condition prevents you from using the Gym, you may cancel ${f.medicalCancellation.fee === 0 ? "at no charge with a doctor's note" : `with a doctor's note for ${earlyCancellationLike(f.medicalCancellation)}`}.`,
       ],
     },
     {

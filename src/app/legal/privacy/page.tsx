@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { business } from "@/config/gym";
+import { business, rules } from "@/config/gym";
 import { PageHero, PrelaunchNote, Prose, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
 
           <h2>Children</h2>
           <p>
-            Members must be at least 14. Applications for members under 18 must be made by a parent or guardian. We do not
+            Members must be at least {rules.minimumAge}. Applications for members under 18 must be made by a parent or guardian. We do not
             knowingly collect information from children under 13 through this website.
           </p>
 

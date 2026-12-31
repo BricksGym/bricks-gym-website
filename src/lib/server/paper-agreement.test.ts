@@ -33,7 +33,7 @@ describe("paper membership form", () => {
     // If this fails, the blank form was changed. Print a filled sample, check
     // that everything lands on its line, then update this fingerprint.
     const hash = createHash("sha256").update(await readFile(blankFormPath())).digest("hex");
-    expect(hash).toBe("149a31951ee1d77952afba31c102ea926f92a247c197594efb86acaf69f51c8a");
+    expect(hash).toBe("e1765fc050a713a79a6b6cfd185e8ac1fe49cd78b2cc96038e499263dc1c6a08");
   });
 
   it("has the current fees printed on it", async () => {

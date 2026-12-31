@@ -24,9 +24,12 @@ export function otherFees(): { name: string; amount: string; note?: string }[] {
     },
     {
       name: "Medical cancellation",
-      amount: f.medicalCancellation.orRemainingDuesIfLess
-        ? `${money(f.medicalCancellation.fee)} or remaining dues, whichever is less`
-        : money(f.medicalCancellation.fee),
+      amount:
+        f.medicalCancellation.fee === 0
+          ? "Free"
+          : f.medicalCancellation.orRemainingDuesIfLess
+            ? `${money(f.medicalCancellation.fee)} or remaining dues, whichever is less`
+            : money(f.medicalCancellation.fee),
       note: "With a doctor's note.",
     },
     {
