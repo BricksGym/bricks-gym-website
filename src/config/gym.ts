@@ -180,6 +180,27 @@ export const plans: Plan[] = [
   },
 ];
 
+/**
+ * Paid-in-full, short-term and special offers, sold at the front desk.
+ * Shown on the Memberships page. Keep in sync with the staff info sheet.
+ */
+export const frontDeskOffers: { name: string; price: number; plusAnnualFee?: boolean; note: string }[] = [
+  {
+    name: "12 months, paid in full",
+    price: 499,
+    plusAnnualFee: true,
+    note: "Save $100 when you pay in full. No enrollment or processing fee.",
+  },
+  { name: "3 months", price: 190, note: "Paid in full." },
+  { name: "1 month", price: 99, note: "One-time use." },
+  { name: "1 week", price: 60, note: "Paid in full." },
+  { name: "3-month student special", price: 165, note: "Paid in full. Valid student ID required. Once per person." },
+];
+export const firstResponderDiscount = {
+  percent: 10,
+  note: "off monthly dues on any membership plan. Proof required. Not for day passes or short-term memberships.",
+};
+
 /** What happens after the initial term ends (from the current agreement). */
 export const afterTerm = {
   noticeDays: 30,

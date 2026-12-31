@@ -18,6 +18,8 @@ Send these to Club Systems (office@healthclubsystems.com, 800-227-6194) after yo
   - 24-month: $39.99/month, **$0 enrollment**
   - Annual fee (formerly "Club Improvement fee"): $59.99 a year on **every plan, including month-to-month**, billed by sign-up month: January–March sign-ups in June, April–August in November, September–December in March
   - One-time processing fee: $39.99 on every plan, at signup
+  - 12 months paid in full: $499 + $59.99 annual fee, no enrollment or processing fee
+  - Short-term, paid in full: 3 months $190, 1 month $99 (one-time use), 1 week $60, 3-month student special $165
   - Day pass: $19.99, credited toward a membership if they join the same week
   - Members who signed up before these prices keep the prices and fees they signed for
   - Monthly auto-draft: sign-ups on the 8th–22nd drafted on the 14th of each month (starting next month); sign-ups on the 23rd–7th drafted on the last day of each month (starting at the end of next month)

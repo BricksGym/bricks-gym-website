@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { clubSystems, fees, onlineApplication, plans, rules } from "@/config/gym";
+import { clubSystems, fees, firstResponderDiscount, frontDeskOffers, onlineApplication, plans, rules } from "@/config/gym";
 import { PlanCard } from "@/components/PlanCard";
 import { ButtonLink, Eyebrow, H2, PageHero, PrelaunchNote, RatesNote, Section } from "@/components/ui";
 import { money } from "@/lib/pricing";
@@ -35,6 +35,31 @@ export default function MembershipsPage() {
           </Link>
           .
         </p>
+
+        <div className="mt-14 max-w-3xl">
+          <Eyebrow>At the front desk</Eyebrow>
+          <H2>Pay in full &amp; short-term</H2>
+          <dl className="mt-4 divide-y divide-ink/10 border-y-2 border-ink/10">
+            {frontDeskOffers.map((o) => (
+              <div key={o.name} className="flex items-start justify-between gap-6 py-3">
+                <dt>
+                  <span className="font-semibold text-ink">{o.name}</span>
+                  <span className="block text-sm text-iron">{o.note}</span>
+                </dt>
+                <dd className="shrink-0 text-right">
+                  <span className="font-display text-2xl text-brick">{money(o.price)}</span>
+                  {o.plusAnnualFee && (
+                    <span className="block text-sm text-iron">+ {money(fees.annualClubImprovement.amount)} annual fee</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-iron">
+            <strong className="text-ink">First responders:</strong> {firstResponderDiscount.percent}% {firstResponderDiscount.note}
+          </p>
+          <p className="mt-2 text-sm text-iron">Sign up for these in person at the front desk.</p>
+        </div>
       </Section>
 
       <Section tone="paper">
