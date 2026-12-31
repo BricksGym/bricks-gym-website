@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 import { describe, expect, it } from "vitest";
-import { plans } from "@/config/gym";
+import { fees, plans } from "@/config/gym";
 import { applicationSchema, initialedSectionIds } from "@/lib/application-schema";
 import { blankFormPath, fillPaperAgreement, printable } from "./paper-agreement";
 
@@ -33,7 +33,12 @@ describe("paper membership form", () => {
     // If this fails, the blank form was changed. Print a filled sample, check
     // that everything lands on its line, then update this fingerprint.
     const hash = createHash("sha256").update(await readFile(blankFormPath())).digest("hex");
-    expect(hash).toBe("4aeed6bae3b8f83b39e67ddd21e776a8ccde74eb0284f4f42bd24225b11c6044");
+    expect(hash).toBe("149a31951ee1d77952afba31c102ea926f92a247c197594efb86acaf69f51c8a");
+  });
+
+  it("has the current fees printed on it", async () => {
+    // The blank form is typed by hand, so these must be changed there too (then update this test).
+    expect([fees.processing, fees.annualClubImprovement.amount, fees.dayPass]).toEqual([39.99, 59.99, 19.99]);
   });
 
   it.each(plans.map((p, i) => [p.id, i] as const))("fills in the %s plan", async (plan, i) => {

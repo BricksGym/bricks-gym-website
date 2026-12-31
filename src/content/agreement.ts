@@ -18,7 +18,7 @@ import { afterTerm, business, fees, plans, rules } from "@/config/gym";
 import { earlyCancellationText, formatMoney, hasEnrollmentDeal, money, plansWithoutAnnualFee, quote } from "@/lib/pricing";
 import { ordinal } from "@/lib/fee-list";
 
-export const AGREEMENT_VERSION = "DRAFT 2026-12-30";
+export const AGREEMENT_VERSION = "DRAFT 2026-12-31";
 
 export type AgreementSection = {
   id: string;
@@ -43,7 +43,7 @@ export function agreementSections(): AgreementSection[] {
       title: "About this agreement",
       body: [
         `This Membership Agreement is between ${business.legalName}, doing business as ${gym}, ${business.address.street}, ${business.address.city}, ${business.address.state} ${business.address.zip} ("the Gym", "we"), and the member named on the membership record ("you").`,
-        "The membership record lists: membership number, the member's name, birthdate, mailing address, phone numbers, email, driver's license number (a parent or guardian's if the member is a minor), the plan and term, the enrollment fee, first and last month's dues, total paid at signing, and the payment schedule (number of payments, monthly amount and first payment date).",
+        "The membership record lists: membership number, the member's name, birthdate, mailing address, phone numbers, email, driver's license number (a parent or guardian's if the member is a minor), the plan and term, the enrollment fee, processing fee, first and last month's dues, total paid at signing, and the payment schedule (number of payments, monthly amount and first payment date).",
       ],
     },
 
@@ -64,7 +64,7 @@ export function agreementSections(): AgreementSection[] {
           const annual = p.annualFee
             ? `${money(f.annualClubImprovement.amount)} a year`
             : "none";
-          return `- **${p.name}**${p.badge ? ` (${p.badge})` : ""}${p.termMonths ? "" : " (no minimum term)"}: ${money(p.monthlyDues)} a month. Enrollment fee: ${enrollment}. Due at signing: ${formatMoney(q.dueTodayCents)} (${signup}). Annual fee: ${annual}. Cancellation fee (before the term ends): ${earlyCancellationText(p).toLowerCase() === "none" ? "none" : earlyCancellationText(p)}.`;
+          return `- **${p.name}**${p.badge ? ` (${p.badge})` : ""}${p.termMonths ? "" : " (no minimum term)"}: ${money(p.monthlyDues)} a month. Enrollment fee: ${enrollment}. One-time processing fee: ${money(f.processing)}. Due at signing: ${formatMoney(q.dueTodayCents)} (${signup}). Annual fee: ${annual}. Cancellation fee (before the term ends): ${earlyCancellationText(p).toLowerCase() === "none" ? "none" : earlyCancellationText(p)}.`;
         }),
         "Other fees, such as freezes, returned payments and late charges, are described below.",
       ],
@@ -104,10 +104,11 @@ export function agreementSections(): AgreementSection[] {
     },
     {
       id: "annual-fee",
-      title: "4. Annual fee",
+      title: "4. Annual fee and processing fee",
       initial: true,
       body: [
         `An annual fee of ${money(f.annualClubImprovement.amount)} is charged once a year. Your billing month is shown on your membership record.${plansWithoutAnnualFee() ? ` This fee is not charged on ${plansWithoutAnnualFee()} memberships.` : ""}`,
+        `A one-time processing fee of ${money(f.processing)} is due when you join.`,
       ],
     },
     {

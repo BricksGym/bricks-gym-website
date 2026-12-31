@@ -90,6 +90,7 @@ function summaryRows(app: Application, q: Quote): Rows {
         ? `${formatMoney(q.enrollmentCents)} (normally ${money(q.plan.regularEnrollmentFee)})`
         : formatMoney(q.enrollmentCents),
     ],
+    ["One-time processing fee", formatMoney(q.processingCents)],
     ["First month's dues", formatMoney(q.firstMonthCents)],
     ["Last month's dues", q.plan.lastMonthDueAtSignup ? formatMoney(q.lastMonthCents) : "Not required"],
     ["Total due at signing", formatMoney(q.dueTodayCents)],

@@ -1,4 +1,4 @@
-import type { Plan } from "@/config/gym";
+import { fees, type Plan } from "@/config/gym";
 import { formatMoney, hasEnrollmentDeal, money, quote, termLabel } from "@/lib/pricing";
 import { joinHref } from "@/lib/links";
 import { JoinLink } from "@/components/JoinLink";
@@ -46,6 +46,10 @@ export function PlanCard({ plan, location }: { plan: Plan; location: string }) {
             </span>
           )}
         </p>
+        <p className="text-sm text-iron">{formatMoney(q.processingCents)} one-time processing fee</p>
+        {plan.annualFee && (
+          <p className="text-sm text-iron">{money(fees.annualClubImprovement.amount)} annual fee</p>
+        )}
         <p className="mt-3 text-sm text-iron">{plan.blurb}</p>
       </div>
 

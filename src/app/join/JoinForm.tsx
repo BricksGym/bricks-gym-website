@@ -310,6 +310,7 @@ export function JoinForm() {
                         : formatMoney(q.enrollmentCents)
                     }
                   />
+                  <Row label="One-time processing fee" value={formatMoney(q.processingCents)} />
                   <Row label="First month's dues" value={formatMoney(q.firstMonthCents)} />
                   <Row label="Last month's dues" value={q.plan.lastMonthDueAtSignup ? formatMoney(q.lastMonthCents) : "Not required"} />
                   <Row label="Total due at signing" value={formatMoney(q.dueTodayCents)} strong />

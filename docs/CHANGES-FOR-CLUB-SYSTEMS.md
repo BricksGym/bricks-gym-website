@@ -11,12 +11,15 @@ Send these to Club Systems (office@healthclubsystems.com, 800-227-6194) after yo
 - [ ] Load the new agreement word for word from `https://thebricksgym.com/legal/membership-terms.txt`.
 - [ ] Plans: Month-to-month, **6**, 12 and 24 months. **Remove 18-month** everywhere, including its $249 fee.
 - [ ] **Remove child care** (the old "Child care $4.50 per visit / $35 per month" condition). Bricks Gym doesn't offer it; the conditions are renumbered.
-- [ ] Set up the new prices (due at signup = enrollment fee + first month's dues; **no last month's dues up front**):
-  - Month-to-month: $54.99/month, $49.99 enrollment, **no annual fee**
-  - 6-month: $44.99/month, $49.99 enrollment
-  - 12-month: $34.99/month, $49.99 enrollment
-  - 24-month: $29.99/month, **$0 enrollment**
-  - Annual fee (formerly "Club Improvement fee"): $59.99 a year on the 6, 12 and 24-month plans, billed by sign-up month: January–March sign-ups in June, April–August in November, September–December in March
+- [ ] Set up the January 2027 prices for new members (due at signup = enrollment fee + $39.99 one-time processing fee + first month's dues; **no last month's dues up front**):
+  - Month-to-month: $54.99/month, $59.99 enrollment
+  - 6-month: $54.99/month, $49.99 enrollment
+  - 12-month: $49.99/month, $49.99 enrollment
+  - 24-month: $39.99/month, **$0 enrollment**
+  - Annual fee (formerly "Club Improvement fee"): $59.99 a year on **every plan, including month-to-month**, billed by sign-up month: January–March sign-ups in June, April–August in November, September–December in March
+  - One-time processing fee: $39.99 on every plan, at signup
+  - Day pass: $19.99, credited toward a membership if they join the same week
+  - Members who signed up before these prices keep the prices and fees they signed for
   - Monthly auto-draft: sign-ups on the 8th–22nd drafted on the 14th of each month (starting next month); sign-ups on the 23rd–7th drafted on the last day of each month (starting at the end of next month)
 - [ ] Add the 6-month early cancellation fee ($149 or remaining dues, whichever is less); keep 12-month ($199 or remaining dues, whichever is less) and 24-month ($299).
 - [ ] Replace the 24-hour right to cancel with the **5-business-day** notice, in bold, near the signature line. The refund is less usage fees for the days the member visited.

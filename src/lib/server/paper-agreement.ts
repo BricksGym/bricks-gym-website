@@ -108,10 +108,11 @@ export async function fillPaperAgreement(
   put("Online", 88, 615.5, 84);
   put(isTerm ? String(q.plan.termMonths) : "Month-to-month", 298, 615.5, 61);
   put(formatMoney(q.enrollmentCents), 446, 615.5, 115);
-  put(formatMoney(q.firstMonthCents), 122, 599.8, 78);
-  put(formatMoney(q.lastMonthCents), 304, 599.8, 72);
+  put(formatMoney(q.firstMonthCents), 122, 599.8, 43);
+  put(formatMoney(q.lastMonthCents), 266, 599.8, 43);
+  // The processing fee amount is already printed on the form.
   // Nothing is paid online, so this never claims that it was.
-  put(`${formatMoney(q.dueTodayCents)} due`, 457, 599.8, 105);
+  put(`${formatMoney(q.dueTodayCents)} due`, 495, 599.8, 73);
 
   const typeBox = { "24-month": 166.1, "12-month": 233.5, "6-month": 295.6, "month-to-month": 391.1 }[app.plan];
   check(page, typeBox, 581.2, 9.9);
@@ -135,7 +136,7 @@ export async function fillPaperAgreement(
     const monthBox = { March: 315.1, June: 352.1, November: 413.5 }[annualFeeMonth(info.today)];
     if (monthBox) check(page, monthBox, 399.9, 8.2);
   }
-  initials(188.4, 390.3);
+  initials(292.9, 390.3);
   initials(461, 368);
   check(page, 32.7, 355.2, 8.2); // auto-payment
   const day = draft.dayLabel.replace(/^the /, "").replace(/ of each month$/, "");

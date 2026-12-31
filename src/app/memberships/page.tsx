@@ -68,7 +68,8 @@ export default function MembershipsPage() {
               {dayPassOnline
                 ? "Buy your day pass online, then check in at the front desk."
                 : "Walk in during open hours and grab a day pass at the front desk."}{" "}
-              Bring a photo ID; you&apos;ll sign a liability waiver before you train. Minimum age {rules.minimumAge}.
+              Bring a photo ID; you&apos;ll sign a liability waiver before you train. Minimum age {rules.minimumAge}. The
+              price goes toward your membership if you join the same week.
             </p>
             {dayPassOnline && (
               <div className="mt-4">

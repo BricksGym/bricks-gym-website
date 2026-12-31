@@ -62,8 +62,8 @@ function faqs(): Faq[] {
     {
       q: "What do I pay when I sign up?",
       a: plans.some((p) => p.lastMonthDueAtSignup)
-        ? "The enrollment fee and your first month's dues, plus last month's dues on plans that require it. Each plan card shows the exact total due at signup."
-        : `The enrollment fee and your first month's dues. ${plans.filter((p) => p.enrollmentFee === 0).map((p) => `The ${p.name} plan has no enrollment fee, so you pay only the first month.`).join(" ")} Each plan card shows the exact total due at signup.`.replace(/\s+/g, " "),
+        ? `The enrollment fee, a one-time ${money(fees.processing)} processing fee and your first month's dues, plus last month's dues on plans that require it. Each plan card shows the exact total due at signup.`
+        : `The enrollment fee, a one-time ${money(fees.processing)} processing fee and your first month's dues. ${plans.filter((p) => p.enrollmentFee === 0).map((p) => `The ${p.name} plan has no enrollment fee.`).join(" ")} Each plan card shows the exact total due at signup.`.replace(/\s+/g, " "),
       link: { href: "/memberships", label: "Compare plans" },
     },
     {
@@ -107,7 +107,7 @@ function faqs(): Faq[] {
     },
     {
       q: "Can I just come in for a day?",
-      a: `Yes. Day passes are ${money(fees.dayPass)}.`,
+      a: `Yes. Day passes are ${money(fees.dayPass)}, and that goes toward your membership if you join the same week.`,
       link: { href: "/memberships#day-pass", label: "Day pass" },
     },
     {

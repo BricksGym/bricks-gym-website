@@ -20,7 +20,7 @@ describe("quote", () => {
       expect(q.monthlyCents).toBe(monthly);
       expect(q.enrollmentCents).toBe(enrollment);
       expect(q.dueTodayCents).toBe(
-        enrollment + monthly + (plan.lastMonthDueAtSignup ? monthly : 0),
+        enrollment + toCents(fees.processing) + monthly + (plan.lastMonthDueAtSignup ? monthly : 0),
       );
       expect(q.dueTodayLines.reduce((s, l) => s + l.cents, 0)).toBe(q.dueTodayCents);
       expect(q.annualFeeCents).toBe(
@@ -37,14 +37,20 @@ describe("quote", () => {
     });
   }
 
-  it("month-to-month has no annual fee; 24-month has no enrollment fee", () => {
-    expect(quote("month-to-month").annualFeeCents).toBe(0);
-    expect(quote("month-to-month").annualFeeText).toBe("None on this plan");
-    expect(quote("12-month").annualFeeText).toBe("$59.99 a year");
-    const q24 = quote("24-month");
-    expect(q24.enrollmentCents).toBe(0);
-    expect(q24.dueTodayCents).toBe(toCents(29.99));
-    expect(quote("12-month").dueTodayCents).toBe(toCents(49.99) + toCents(34.99));
+  it("matches the January 2027 price sheet", () => {
+    // monthly, enrollment, due at sign-up
+    const sheet = {
+      "24-month": [3999, 0, 7998],
+      "12-month": [4999, 4999, 13997],
+      "6-month": [5499, 4999, 14497],
+      "month-to-month": [5499, 5999, 15497],
+    } as const;
+    for (const plan of plans) {
+      const q = quote(plan.id);
+      expect([q.monthlyCents, q.enrollmentCents, q.dueTodayCents]).toEqual(sheet[plan.id]);
+      expect(q.processingCents).toBe(3999);
+      expect(q.annualFeeText).toBe("$59.99 a year");
+    }
   });
 });
 

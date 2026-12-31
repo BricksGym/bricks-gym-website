@@ -121,12 +121,13 @@ export type Plan = {
 };
 
 /**
- * Due at signup: the enrollment fee plus the first month's dues.
+ * Due at signup: the enrollment fee, the one-time processing fee (section 5)
+ * and the first month's dues.
  * After that, dues are billed monthly.
  * Plans show on the site in this order (currently lowest price first).
  */
 /** Shown with the prices on the website (and on the printed sheet). Empty ("") = hidden. */
-export const ratesNote = "Only valid until Dec. 31, prices subject to change.";
+export const ratesNote = "January 2027 rates. Prices subject to change.";
 
 export const plans: Plan[] = [
   {
@@ -135,20 +136,21 @@ export const plans: Plan[] = [
     termMonths: 24,
     enrollmentFee: 0,
     regularEnrollmentFee: 49.99, // shown crossed out next to $0
-    monthlyDues: 29.99,
+    monthlyDues: 39.99,
     lastMonthDueAtSignup: false,
     annualFee: true,
     // $299 is from the current agreement. PLACEHOLDER: confirm whether
     // "or remaining dues, whichever is less" also applies.
     earlyCancellation: { fee: 299, orRemainingDuesIfLess: true },
     blurb: "A two-year commitment.",
+    badge: "January special",
   },
   {
     id: "12-month",
     name: "12-Month",
     termMonths: 12,
     enrollmentFee: 49.99,
-    monthlyDues: 34.99,
+    monthlyDues: 49.99,
     lastMonthDueAtSignup: false,
     annualFee: true,
     earlyCancellation: { fee: 199, orRemainingDuesIfLess: true }, // from current agreement
@@ -159,7 +161,7 @@ export const plans: Plan[] = [
     name: "6-Month",
     termMonths: 6,
     enrollmentFee: 49.99,
-    monthlyDues: 44.99,
+    monthlyDues: 54.99,
     lastMonthDueAtSignup: false,
     annualFee: true,
     earlyCancellation: { fee: 149, orRemainingDuesIfLess: true },
@@ -169,12 +171,12 @@ export const plans: Plan[] = [
     id: "month-to-month",
     name: "Month-to-Month",
     termMonths: null,
-    enrollmentFee: 49.99,
+    enrollmentFee: 59.99,
     monthlyDues: 54.99,
     lastMonthDueAtSignup: false,
-    annualFee: false, // no annual fee on month-to-month
+    annualFee: true,
     earlyCancellation: null,
-    blurb: "No long-term commitment and no annual fee. Cancel with 30 days' written notice.",
+    blurb: "No long-term commitment. Cancel with 30 days' written notice.",
   },
 ];
 
@@ -189,15 +191,17 @@ export const afterTerm = {
 // 5. FEES (current agreement amounts — all adjustable)
 // ---------------------------------------------------------------------------
 export const fees = {
+  /** One-time processing fee, paid at signup on every plan. */
+  processing: 39.99,
   /**
-   * Annual fee. Charged only on plans
-   * with annualFee: true in section 4 (not month-to-month).
+   * Annual fee. Charged on plans
+   * with annualFee: true in section 4 (all plans since January 2027).
    * The month it's billed depends on the sign-up date (section 5b).
    */
   annualClubImprovement: {
     amount: 59.99, // subject to change
   },
-  dayPass: 15,
+  dayPass: 19.99, // goes toward a membership if they join the same week
   freeze: {
     perMonth: 10,
     minMonths: 1,

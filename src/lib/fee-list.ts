@@ -5,12 +5,13 @@ import { money, plansWithoutAnnualFee } from "@/lib/pricing";
 export function otherFees(): { name: string; amount: string; note?: string }[] {
   const f = fees;
   return [
+    { name: "Processing fee", amount: money(f.processing), note: "One time, paid when you join. Every plan." },
     {
       name: "Annual fee",
       amount: `${money(f.annualClubImprovement.amount)} per year`,
       note: `Billed once a year.${plansWithoutAnnualFee() ? ` Not charged on ${plansWithoutAnnualFee()} memberships.` : ""}`,
     },
-    { name: "Day pass (non-members)", amount: money(f.dayPass) },
+    { name: "Day pass (non-members)", amount: money(f.dayPass), note: "Goes toward your membership if you join the same week." },
     {
       name: "Membership freeze",
       amount: `${money(f.freeze.perMonth)} per month`,

@@ -61,6 +61,8 @@ export type Quote = {
   dueTodayLines: QuoteLine[];
   dueTodayCents: number;
   enrollmentCents: number;
+  /** One-time processing fee, due at signup. */
+  processingCents: number;
   firstMonthCents: number;
   lastMonthCents: number;
   /** Recurring monthly amount. */
@@ -83,6 +85,7 @@ export function quote(planId: PlanId): Quote {
   const plan = getPlan(planId);
   const monthlyCents = toCents(plan.monthlyDues);
   const enrollmentCents = toCents(plan.enrollmentFee);
+  const processingCents = toCents(fees.processing);
   const firstMonthCents = monthlyCents;
   const lastMonthCents = plan.lastMonthDueAtSignup ? monthlyCents : 0;
 
@@ -93,6 +96,7 @@ export function quote(planId: PlanId): Quote {
         : "Enrollment fee",
       cents: enrollmentCents,
     },
+    { label: "One-time processing fee", cents: processingCents },
     { label: "First month's dues", cents: firstMonthCents },
   ];
   if (plan.lastMonthDueAtSignup) {
@@ -120,6 +124,7 @@ export function quote(planId: PlanId): Quote {
     dueTodayLines,
     dueTodayCents,
     enrollmentCents,
+    processingCents,
     firstMonthCents,
     lastMonthCents,
     monthlyCents,
