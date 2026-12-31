@@ -288,8 +288,8 @@ export const onlineApplication = {
   responseTime: "within 1 business day",
   nextSteps: [
     "We enter your membership into our member system, usually within 1 business day.",
-    "We call you to set up your payment card over the phone. We never take card numbers online or by email.",
-    "Come in with a photo ID, check in at the front desk and start training.",
+    "Come in with a photo ID and set up your payment at the front desk. We never take card numbers online or by email.",
+    "Check in and start training.",
   ],
 };
 

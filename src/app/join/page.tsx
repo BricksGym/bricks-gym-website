@@ -13,7 +13,7 @@ export default function JoinPage() {
   return (
     <>
       <PageHero eyebrow="Join" title="Membership application">
-        About 10 minutes. Sign up and sign your agreement online. Nothing is charged online: we&apos;ll call you to set up payment.
+        About 10 minutes. Sign up and sign your agreement online. Nothing is charged online: you&apos;ll set up payment at the front desk on your first visit.
       </PageHero>
       <Section>
         <Suspense fallback={<p className="text-concrete">Loading the application…</p>}>

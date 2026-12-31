@@ -497,7 +497,7 @@ export function JoinForm() {
             </button>
           </div>
           <p className="text-sm text-concrete">
-            We never ask for card or bank details on this website. We&apos;ll call you to set up payment securely after you sign up.
+            We never ask for card or bank details on this website. You&apos;ll set up payment in person at the front desk on your first visit.
           </p>
         </form>
       </div>

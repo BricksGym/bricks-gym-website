@@ -40,5 +40,5 @@ Not legal advice. These items need a California attorney's review before launch.
 ## Online sign-up and electronic signature (added 2026-11-25)
 
 - **Electronic signature.** Members now sign the agreement online: they scroll through the full agreement, type their initials once and check a box for each section that needs initials, agree to automatic renewal with a separate checkbox, then type their full name and check an electronic-signature box. The gym records the date, time, IP address and agreement version, and a signed copy is emailed to the member right away. Confirm this meets California's e-signature law (UETA, Civil Code 1633.1 and following) and the health studio contract rules (Civil Code 1812.80 and following), including giving the buyer a copy.
-- **Payment by phone.** The website never collects card or bank numbers. Staff call the member and type the card directly into Club Systems. Confirm the agreement's payment authorization covers a card given by phone after signing.
+- **Payment in person.** The website never collects card or bank numbers. The member sets up payment at the front desk on their first visit, and staff enter it directly into Club Systems. Confirm the agreement's payment authorization covers a card given in person after signing online.
 

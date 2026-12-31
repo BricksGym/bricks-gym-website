@@ -56,7 +56,7 @@ function faqs(): Faq[] {
     ...remodelFaqs,
     {
       q: "How do I join online?",
-      a: "Pick a plan, fill out the application and sign your membership agreement online. It takes about 10 minutes and nothing is charged online. We'll call you to set up your payment card, then just come in with a photo ID and start training.",
+      a: "Pick a plan, fill out the application and sign your membership agreement online. It takes about 10 minutes and nothing is charged online. Then come in with a photo ID, set up your payment at the front desk and start training.",
       link: { href: "/memberships", label: "Choose a plan" },
     },
     {

@@ -223,7 +223,7 @@ function signedCopyEmail(app: Application, reference: string, signedAt: string, 
   const intro =
     who === "member"
       ? `<p>Thanks, ${escapeHtml(p.firstName)}! Here is your signed ${escapeHtml(business.name)} membership agreement. Please keep this email for your records.</p>
-         <p><strong>Nothing has been charged yet.</strong> We'll call you to set up your payment card.</p>
+         <p><strong>Nothing has been charged yet.</strong> You'll set up your payment in person at the front desk on your first visit.</p>
          <h2 style="font-size:15px;margin:24px 0 8px">What happens next</h2>
          <ol style="padding-left:20px;font-size:14px">${steps.map((s) => `<li style="margin:4px 0">${escapeHtml(s)}</li>`).join("")}</ol>`
       : `<p style="font-size:14px;background:#EEF6EE;border:1px solid #9CC79C;padding:10px"><strong>Keep this email on file.</strong> It is the member's signed agreement (no driver's license number).</p>`;
